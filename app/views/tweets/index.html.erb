@@ -1,0 +1,59 @@
+<h3>一覧ページ</h3>
+
+
+<h3>投稿を検索</h3>
+ <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+   <%= text_field_tag :search %>
+    <% Tag.all.each do |t| %>
+        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+    <% end %>
+   <%= submit_tag '検索する'  %>
+<% end %>
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <%= text_field_tag :tag %>
+    <%= submit_tag 'タグを追加' %>
+<% end %>
+
+
+<%= link_to "新規投稿へ", new_tweet_path %>
+
+
+<div class="tweets-container">
+<% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+  <% @tweets.each do |t| %>
+    <% if t.user.image.attached? %>
+     <%= image_tag  t.user.image, size: '250x200'%>
+  <% end %>
+    <div class="tweet">
+      <%= t.title %>
+      <%= t.area %>
+      <%= t.price %>
+      <% if t.image.attached? %>
+            <%= image_tag t.image, size: '250x200'%>
+        <% end %>
+
+      <%= t.body %>
+      <% if user_signed_in? %>
+      <% if current_user.already_liked?(t) %>
+          <%= link_to tweet_like_path(id: t.id, tweet_id: t.id),data: { turbo_method: :delete } do %>
+              <p>いいねを取り消す</p><%= t.likes.count %>
+          <% end %>
+      <% else %>
+          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+              <p>いいね</p><%= t.likes.count %>
+          <% end %>
+      <% end %>
+  <% else %>
+      <p>いいねの数 = </p><%= t.likes.count %>
+  <% end %>
+       <%= t.created_at %>
+    <%= link_to "詳細へ", tweet_path(t.id) %>
+     <%= link_to "編集する", edit_tweet_path(t.id) %>
+      <%= button_to "削除する", tweet_path(t.id), method: :delete %>  
+    </div>
+
+  <% end %>
+
+</div>
