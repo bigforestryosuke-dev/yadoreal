@@ -7,13 +7,15 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-Tag.create([
-  { name: '禁煙' },
-  { name: '個別空調' },
-  { name: '水回り清潔' },
-  { name: '壁薄め・騒音注意' },
-  { name: 'ベッド硬め' },
-  { name: 'ユニットバス' },
-  { name: 'アメニティ持参推奨' },
-  { name: 'Wi-Fi・電波サクサク' },
-])
+[
+  '禁煙',
+  '個別空調',
+  '水回り清潔',
+  '壁薄め・騒音注意',
+  'ベッド硬め',
+  'ユニットバス',
+  'アメニティ持参推奨',
+  'Wi-Fi・電波サクサク'
+].each do |name|
+  Tag.find_or_create_by!(name: name)
+end
