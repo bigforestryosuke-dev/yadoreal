@@ -1,44 +1,147 @@
-<h3>新規投稿ページ</h3>
-<%= form_for @tweet do |f| %>
+<%
+  areas = ["熱海", "箱根", "沖縄"]
+  cospa_options = ["神コスパ", "値段相応", "ちょっと割高"]
+  want_keywords = ["個別空調", "Wi-Fi", "水回り", "禁煙"]
+  all_tags = Tag.all.to_a
+  want_tags = all_tags.select { |t| want_keywords.any? { |k| t.name.include?(k) } }
+  avoid_tags = all_tags - want_tags
+%>
 
-  <div class="field">
-    <%= f.label :ホテル名%>
-    <%= f.text_field :title, :size => 30 %>
-  </div>
+<div class="post-page">
+  <h2 class="post-page-title">宿のリアルを投稿する</h2>
 
-  <div class="field">
-    <%= f.label :エリア %>
-    <%= f.select :area, 
-    [["熱海", "熱海"], 
-    ["箱根", "箱根"], 
-    ["沖縄", "沖縄"]],  include_blank: "選択して下さい" %>
-  </div>
+  <div class="post-card">
+    <%= form_for @tweet, html: { class: "post-form", id: "new-post-form" } do |f| %>
+      <%= hidden_field_tag "tweet[tag_ids][]", "" %>
 
-  <div class="field">
-    <%= f.label :価格 %>
-    <%= f.number_field :price, :size => 10 %>
-  </div>
+      <div class="post-columns">
+        <!-- 左カラム：宿名・エリア・宿泊費・写真 -->
+        <div class="post-col">
+          <div class="post-field">
+            <%= f.label :title, "宿名", class: "post-label" %>
+            <%= f.text_field :title, placeholder: "例：〇〇荘、△△ホテル", class: "post-text-input" %>
+          </div>
 
-  <div class="field">
-    <%= f.label :感想 %>
-    <%= f.text_area :body, :size => "30x2" %>
-  </div>
-  <div class="field">
-    <%= f.label :image %>
-    <%= f.file_field :image %>
-  </div>
-   <div class='form-group'>
-        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
-            <div class='form-check'>
-                <%= tag.label class: 'form-check-label' do %>
-                    <%= tag.check_box class: 'form-check-input' %>
-                    <%= tag.text %>
-                <% end %>
+          <div class="post-field">
+            <span class="post-label">エリア</span>
+            <div class="post-area-group">
+              <% areas.each do |area_name| %>
+                <label class="post-area-btn">
+                  <%= f.radio_button :area, area_name, class: "hidden-check post-area-radio" %>
+                  <span><%= area_name %></span>
+                </label>
+              <% end %>
             </div>
-        <% end %>
-    </div>
+          </div>
 
-  <%= f.submit "投稿する" %>
-<% end %>
+          <div class="post-field">
+            <%= f.label :price, "宿泊費", class: "post-label" %>
+            <div class="post-price-wrap">
+              <%= f.number_field :price, placeholder: "例：8,000（1人当たりの料金）", class: "post-price-input" %>
+              <span class="post-price-unit">円 / 1泊</span>
+            </div>
+          </div>
 
-<%= link_to "一覧に戻る", tweets_path %>
+          <div class="post-field post-upload-field">
+            <label class="post-upload-box" id="upload-dropzone">
+              <%= f.file_field :image, accept: "image/*", class: "hidden-check", id: "post-image-input" %>
+              <div class="post-upload-placeholder" id="upload-placeholder">
+                <i class="fa-solid fa-camera post-upload-icon"></i>
+                <p class="post-upload-main">写真をアップロード</p>
+                <p class="post-upload-sub">ここに画像をドロップするか、ファイルを選択してください</p>
+              </div>
+              <img id="post-image-preview" class="post-image-preview" alt="プレビュー" style="display: none;">
+            </label>
+          </div>
+        </div>
+
+        <!-- 右カラム：コスパ満足度・タグ・本音レビュー・投稿ボタン -->
+        <div class="post-col">
+          <div class="post-field">
+            <span class="post-label">コスパ満足度</span>
+            <div class="post-cospa-group">
+              <% cospa_options.each do |option| %>
+                <label class="post-cospa-btn">
+                  <%= radio_button_tag :cospa, option, false, class: "hidden-check post-cospa-radio" %>
+                  <span><%= option %></span>
+                </label>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="post-field">
+            <span class="post-label">当てはまるタグを選択（複数選択可）</span>
+
+            <div class="post-tag-row">
+              <% want_tags.each do |tag| %>
+                <label class="post-tag-pill post-tag-want">
+                  <%= check_box_tag "tweet[tag_ids][]", tag.id, @tweet.tag_ids.include?(tag.id), class: "hidden-check post-tag-check" %>
+                  <span><%= tag.name %></span>
+                </label>
+              <% end %>
+            </div>
+
+            <div class="post-tag-row">
+              <% avoid_tags.each do |tag| %>
+                <label class="post-tag-pill post-tag-avoid">
+                  <%= check_box_tag "tweet[tag_ids][]", tag.id, @tweet.tag_ids.include?(tag.id), class: "hidden-check post-tag-check" %>
+                  <span><%= tag.name %></span>
+                </label>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="post-field post-review-field">
+            <%= f.label :body, "本音レビュー・感想", class: "post-label" %>
+            <%= f.text_area :body, placeholder: "実際に泊まって気づいたこと、困ったことなど、リアルな実情を詳しく書いてください", class: "post-textarea" %>
+          </div>
+
+          <div class="post-submit-wrap">
+            <%= f.submit "投稿する", class: "post-submit-btn" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    document.querySelectorAll(".post-area-radio").forEach((radio) => {
+      radio.addEventListener("change", () => {
+        document.querySelectorAll(".post-area-btn").forEach((btn) => btn.classList.remove("is-selected"));
+        if (radio.checked) radio.closest(".post-area-btn").classList.add("is-selected");
+      });
+    });
+
+    document.querySelectorAll(".post-cospa-radio").forEach((radio) => {
+      radio.addEventListener("change", () => {
+        document.querySelectorAll(".post-cospa-btn").forEach((btn) => btn.classList.remove("is-selected"));
+        if (radio.checked) radio.closest(".post-cospa-btn").classList.add("is-selected");
+      });
+    });
+
+    document.querySelectorAll(".post-tag-check").forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        checkbox.closest(".post-tag-pill").classList.toggle("is-selected", checkbox.checked);
+      });
+    });
+
+    const imageInput = document.getElementById("post-image-input");
+    const previewImg = document.getElementById("post-image-preview");
+    const placeholder = document.getElementById("upload-placeholder");
+    if (imageInput && previewImg && placeholder) {
+      imageInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          previewImg.src = ev.target.result;
+          previewImg.style.display = "block";
+          placeholder.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  });
+</script>

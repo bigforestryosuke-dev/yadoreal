@@ -1,11 +1,82 @@
-<h2>サイトの説明・使い方</h2>
-<h3>このサイトについて</h3>
-<p>実際に泊まった人の口コミで、宿を探せるサービスです。</p>
-<h3>使い方</h3>
-<ol>
-    <li>
-     <strong>新規登録・ログイン</strong><br>
-     メールアドレスで登録すると、口コミを投稿できます。
-    </li>
-<%= link_to "宿一覧を見る", tweets_path %>
-<%= link_to "トップページへ", root_path %>
+<div class="about-page">
+  <div class="about-card">
+    <!-- メインキャッチコピー -->
+    <div class="about-hero">
+      <h2 class="about-catchcopy">
+        公式写真じゃわからない、<br>
+        宿の<span class="about-highlight">『リアル』</span>がわかる。
+      </h2>
+      <p class="about-lead">コスパ重視大学生のための、失敗しない本音レビューサイト</p>
+    </div>
+
+    <!-- YadoRealでできること（3列） -->
+    <section class="about-section">
+      <h3 class="about-heading">YadoRealでできること</h3>
+
+      <div class="about-features">
+        <div class="about-feature-item">
+          <div class="about-illustration-wrap circle-green">
+            <%= image_tag "about_area.png", alt: "3つのエリアから選ぶ", class: "about-feature-img" %>
+          </div>
+          <h4 class="about-feature-title">3つのエリアから選ぶ</h4>
+          <p class="about-feature-desc">
+            人気の熱海・箱根・沖縄から<br>旅行先を自在に選択
+          </p>
+        </div>
+
+        <div class="about-feature-item">
+         <div class="about-illustration-wrap circle-blue">
+            <%= image_tag "about_tag.png", alt: "8つの条件タグで絞る", class: "about-feature-img" %>
+          </div>
+          <h4 class="about-feature-title">8つの条件タグで絞る</h4>
+          <p class="about-feature-desc">
+            快適・注意・コスパ判定タグ<br>で最高の宿選びを手助け
+          </p>
+        </div>
+
+        <div class="about-feature-item">
+          <div class="about-illustration-wrap circle-pink">
+            <%= image_tag "about_camera.png", alt: "リアル写真と本音を確認", class: "about-feature-img" %>
+          </div>
+          <h4 class="about-feature-title">リアル写真と本音を確認</h4>
+          <p class="about-feature-desc">
+            エアコンや水回りのリアルな<br>実態を予約前に把握
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- タグの使い分けについて（左右2ボックス） -->
+    <section class="about-section">
+      <h3 class="about-heading">タグの使い分けについて</h3>
+      <p class="about-sub-text">色を見るだけで、宿の快適ポイントと事前注意点がひと目でわかります</p>
+
+      <div class="about-tag-boxes">
+        <div class="about-tag-box box-want">
+          <h4 class="about-box-title">快適・安心系タグ</h4>
+          <div class="about-box-tags">
+            <span class="about-pill pill-want">Wi-Fi / 電波強め</span>
+            <span class="about-pill pill-want">禁煙</span>
+            <span class="about-pill pill-want">水回り綺麗</span>
+            <span class="about-pill pill-want">個別空調</span>
+          </div>
+        </div>
+
+        <div class="about-tag-box box-avoid">
+          <h4 class="about-box-title">注意・除外系タグ</h4>
+          <div class="about-box-tags">
+            <span class="about-pill pill-avoid">壁薄め / 音漏れ注意</span>
+            <span class="about-pill pill-avoid">アメニティ持参推奨</span>
+            <span class="about-pill pill-avoid">ユニットバス</span>
+            <span class="about-pill pill-avoid">ベッド硬め</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下部アクションボタン -->
+    <div class="about-cta">
+      <%= link_to "宿を探してみる", tweets_path, class: "about-cta-btn" %>
+    </div>
+  </div>
+</div>

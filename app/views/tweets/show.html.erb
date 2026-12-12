@@ -1,26 +1,206 @@
-<h1>YadoReal</h1>
-<h3>Tweet詳細</h3>
-<div class="tweet">
-  <p><%= @tweet.body %></p>
-  <p><%= @tweet.created_at %></p>
-   <% if user_signed_in? %>
-     <% if current_user.already_liked?(@tweet) %>
-        <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
-            <p>いいねを取り消す</p><%= @tweet.likes.count %>
-        <% end %>
-     <% else %>
-        <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
-            <p>いいね</p><%= @tweet.likes.count %>
-        <% end %>
-     <% end %>
-<% else %>
-    <p>いいねの数 = </p><%= @tweet.likes.count %>
-<% end %>
-  <%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+<%
+  want_keywords = ["個別空調", "Wi-Fi", "水回り", "禁煙"]
+  hotel_tags = @same_hotel_tweets.flat_map(&:tags).uniq
+%>
 
+<div class="detail-page">
+  <div class="detail-layout">
+    <!-- 左カラム：比較スライダーカード ＋ タグ・操作カード -->
+    <div class="detail-left">
+      <!-- 左上カード：公式宣材写真 vs リアル写真 -->
+      <section class="detail-card detail-compare-card">
+        <h2 class="detail-compare-title">公式宣材写真 vs リアル写真</h2>
+
+        <div class="compare-slider" id="photo-compare-slider">
+          <!-- 下レイヤー（右側）：宿泊者のリアル写真 -->
+          <div class="compare-layer compare-after">
+            <% if @tweet.image.attached? %>
+              <%= image_tag @tweet.image, alt: "宿泊者のリアル写真", class: "compare-img" %>
+            <% else %>
+              <div class="compare-no-photo">
+                <i class="fa-regular fa-image"></i>
+                <span>リアル写真未登録</span>
+              </div>
+            <% end %>
+            <span class="compare-badge compare-badge-right">宿泊者のリアル写真</span>
+          </div>
+
+          <!-- 上レイヤー（左側）：公式宣材イメージ -->
+          <div class="compare-layer compare-before" id="compare-before-layer">
+            <svg class="compare-official-svg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F8F5F0"/>
+                  <stop offset="100%" stop-color="#E7DFD3"/>
+                </linearGradient>
+                <linearGradient id="sunLight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- 壁・床 -->
+              <rect width="400" height="230" fill="url(#wallGrad)"/>
+              <rect y="230" width="400" height="90" fill="#B89F82"/>
+              <!-- 窓と光 -->
+              <rect x="24" y="28" width="120" height="150" rx="4" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="5"/>
+              <line x1="84" y1="28" x2="84" y2="178" stroke="#FFFFFF" stroke-width="4"/>
+              <polygon points="24,28 144,28 240,260 24,260" fill="url(#sunLight)"/>
+              <!-- ベッドフレーム・ヘッドボード -->
+              <rect x="155" y="105" width="215" height="65" rx="6" fill="#5C4033"/>
+              <!-- マットレス・掛け布団 -->
+              <rect x="145" y="160" width="230" height="75" rx="8" fill="#FFFFFF"/>
+              <rect x="145" y="195" width="230" height="40" rx="6" fill="#1E5A78"/>
+              <!-- 枕2つ -->
+              <rect x="172" y="138" width="76" height="28" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+              <rect x="266" y="138" width="76" height="28" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+              <!-- 間接照明 -->
+              <circle cx="348" cy="82" r="22" fill="#FDE68A" opacity="0.65"/>
+              <rect x="340" y="70" width="16" height="22" rx="3" fill="#F59E0B"/>
+            </svg>
+            <span class="compare-badge compare-badge-left">公式宣材写真</span>
+          </div>
+
+          <!-- 中央のスライドバー＆丸ハンドル -->
+          <div class="compare-divider" id="compare-divider">
+            <div class="compare-handle">
+              <i class="fa-solid fa-caret-left"></i>
+              <span class="compare-handle-line"></span>
+              <i class="fa-solid fa-caret-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- いいねボタン -->
+        <div class="detail-like-wrap">
+          <% if user_signed_in? %>
+            <% if current_user.already_liked?(@tweet) %>
+              <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete }, class: "detail-like-btn is-liked" do %>
+                <i class="fa-solid fa-heart"></i>
+                <span>いいね <%= @tweet.likes.count %></span>
+              <% end %>
+            <% else %>
+              <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }, class: "detail-like-btn" do %>
+                <i class="fa-solid fa-heart"></i>
+                <span>いいね <%= @tweet.likes.count %></span>
+              <% end %>
+            <% end %>
+          <% else %>
+            <%= link_to new_user_session_path, class: "detail-like-btn" do %>
+              <i class="fa-solid fa-heart"></i>
+              <span>いいね <%= @tweet.likes.count %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </section>
+
+      <!-- 左下カード：該当タグ＆投稿者操作 -->
+      <section class="detail-card detail-sub-card">
+        <div class="detail-tags-area">
+          <% if hotel_tags.any? %>
+            <% hotel_tags.each do |tag| %>
+              <% tag_class = want_keywords.any? { |k| tag.name.include?(k) } ? "detail-tag-want" : "detail-tag-avoid" %>
+              <span class="detail-tag <%= tag_class %>"><%= tag.name %></span>
+            <% end %>
+          <% else %>
+            <span class="detail-no-tags">実態タグはまだ登録されていません</span>
+          <% end %>
+        </div>
+
+        <% if user_signed_in? && current_user.id == @tweet.user_id %>
+          <div class="detail-owner-actions">
+            <%= link_to "この投稿を編集", edit_tweet_path(@tweet.id), class: "detail-owner-link" %>
+            <%= button_to "削除する", tweet_path(@tweet.id), method: :delete, form: { data: { turbo_confirm: "この投稿を削除しますか？" } }, class: "detail-owner-delete" %>
+          </div>
+        <% end %>
+      </section>
+    </div>
+
+    <!-- 右カラム：宿基本情報＆みんなのリアルな口コミ -->
+    <section class="detail-card detail-right">
+      <div>
+        <% if @tweet.area.present? %>
+          <span class="detail-area-badge"><%= @tweet.area %></span>
+        <% end %>
+
+        <h1 class="detail-hotel-title"><%= @tweet.title.presence || "名称未設定の宿" %></h1>
+
+        <div class="detail-price-row">
+          <p class="detail-price">
+            <% if @average_price.present? %>
+              平均￥<%= number_with_delimiter(@average_price) %> / 泊<span class="detail-price-ast">*</span>
+            <% else %>
+              価格未登録
+            <% end %>
+          </p>
+          <span class="detail-cospa-badge">神コスパ</span>
+        </div>
+        <p class="detail-price-note">*1人当たりの宿泊料金</p>
+
+        <h2 class="detail-reviews-heading">みんなのリアルな口コミ</h2>
+
+        <div class="detail-reviews-list">
+          <% @same_hotel_tweets.each do |post| %>
+            <div class="detail-review-item">
+              <span class="detail-review-user"><%= post.user&.name.presence || "ユーザー" %></span>
+              <p class="detail-review-body">「<%= post.body %>」</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="detail-bottom-action">
+        <%= link_to "この宿の口コミを投稿する", new_tweet_path(title: @tweet.title, area: @tweet.area), class: "detail-post-btn" %>
+      </div>
+    </section>
+  </div>
 </div>
 
-<%= link_to "Tweet一覧ページ", tweets_path %>
-<% @tweet.tags.each do |tag| %>
-    <span><%= tag.name %></span>
-<% end %>
+<script>
+  document.addEventListener("turbo:load", () => {
+    const slider = document.getElementById("photo-compare-slider");
+    const beforeLayer = document.getElementById("compare-before-layer");
+    const divider = document.getElementById("compare-divider");
+    if (!slider || !beforeLayer || !divider) return;
+
+    let isDragging = false;
+
+    const updatePosition = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      let offsetX = clientX - rect.left;
+      if (offsetX < 0) offsetX = 0;
+      if (offsetX > rect.width) offsetX = rect.width;
+      const percent = (offsetX / rect.width) * 100;
+
+      beforeLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+      divider.style.left = `${percent}%`;
+    };
+
+    slider.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      updatePosition(e.clientX);
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      updatePosition(e.clientX);
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+
+    slider.addEventListener("touchstart", (e) => {
+      isDragging = true;
+      if (e.touches[0]) updatePosition(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!isDragging || !e.touches[0]) return;
+      updatePosition(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => {
+      isDragging = false;
+    });
+  });
+</script>

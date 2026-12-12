@@ -1,10 +1,1779 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* リセット・全体背景 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #EFF4F5;
+  color: #1E293B;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ヘッダー（トップページ新） */
+.site-header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #CBD5E1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-block;
+}
+
+.brand-logo {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1E293B;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-logo .logo-o {
+  color: #F97316;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 4px;
+}
+
+.header-nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.nav-btn:hover {
+  opacity: 0.85;
+}
+
+.nav-btn-outline {
+  background-color: #FFFFFF;
+  color: #1E293B;
+  border: 1.5px solid #334155;
+}
+
+.nav-btn-solid {
+  background-color: #111827;
+  color: #FFFFFF;
+  border: 1.5px solid #111827;
+}
+
+/* メインコンテナ */
+.main-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+}
+
+/* 検索・絞り込みパネル */
+.filter-panel {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  padding: 20px 28px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  margin-bottom: 28px;
+}
+
+.filter-row-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.search-input-wrap {
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #1E293B;
+}
+
+.search-input::placeholder {
+  color: #94A3B8;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #0E7490;
+}
+
+.hidden-check {
+  display: none;
+}
+
+/* 3エリアボタン */
+.area-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.area-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 124px;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background-color: #EAEAEA;
+  color: #1E293B;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.area-pill:hover {
+  background-color: #DCE2E5;
+}
+
+.area-pill.is-active {
+  background-color: #1E5A78;
+  color: #FFFFFF;
+}
+
+/* 8タグ2行配置 */
+.filter-row-tags {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.tag-group-label {
+  width: 96px;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.label-want {
+  color: #659B38;
+}
+
+.label-avoid {
+  color: #C29B16;
+}
+
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E293B;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.tag-want {
+  background-color: #DCF2DE;
+}
+
+.tag-avoid {
+  background-color: #FBF1C7;
+}
+
+/* 選択中のタグ：白背景＋太い黒枠＋黒文字に統一 */
+.tag-pill.is-selected {
+  background-color: #FFFFFF;
+  border-color: #1E293B;
+  color: #1E293B;
+}
+
+/* 一覧見出し */
+.section-heading {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+/* 宿カード4列グリッド */
+.yado-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .yado-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .yado-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.yado-card {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.yado-card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+  margin-bottom: 10px;
+}
+
+.yado-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.no-image-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.yado-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.yado-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.yado-title-area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.yado-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yado-area-badge {
+  background-color: #E5E7EB;
+  color: #374151;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.cospa-badge {
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.yado-price {
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.yado-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.mini-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #1E293B;
+}
+
+.mini-tag-want {
+  background-color: #DCF2DE;
+}
+
+.mini-tag-avoid {
+  background-color: #FBF1C7;
+}
+
+.yado-comment {
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.45;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.yado-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.like-btn.is-liked {
+  color: #1E293B;
+}
+
+.empty-state {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  color: #64748B;
+  font-weight: 700;
+}
+/* =========================================
+   ログイン・新規アカウント作成ページ
+   ========================================= */
+.auth-page {
+  padding: 28px 0 48px;
+}
+
+.auth-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 48px 56px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.auth-alert {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.auth-errors {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.auth-errors ul {
+  padding-left: 18px;
+}
+
+.auth-columns {
+  display: flex;
+  align-items: stretch;
+  gap: 48px;
+}
+
+.auth-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-divider {
+  width: 1px;
+  background-color: #CBD5E1;
+  flex-shrink: 0;
+}
+
+.auth-heading {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-field {
+  margin-bottom: 24px;
+}
+
+.auth-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.auth-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #CBD5E1;
+  padding: 8px 2px;
+  font-size: 14px;
+  color: #1E293B;
+  background-color: transparent;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.auth-input::placeholder {
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.auth-input:focus {
+  border-bottom-color: #1E5A78;
+}
+
+.auth-submit-wrap {
+  margin-top: 8px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.auth-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.auth-sub-link {
+  text-align: center;
+  margin-top: 14px;
+}
+
+.auth-sub-link a {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.auth-sub-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 32px 24px;
+  }
+
+  .auth-columns {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .auth-divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+/* =========================================
+   サイト説明ページ（about）
+   ========================================= */
+.about-page {
+  padding: 16px 0 48px;
+}
+
+.about-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 44px 52px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.about-hero {
+  margin-bottom: 36px;
+}
+
+.about-catchcopy {
+  font-size: 32px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.about-highlight {
+  color: #F97316;
+}
+
+.about-lead {
+  font-size: 16px;
+  font-weight: 700;
+  color: #4B5563;
+  margin-top: 14px;
+}
+
+.about-section {
+  margin-bottom: 36px;
+}
+
+.about-heading {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+/* 3つの特徴 */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.icon-green {
+  background-color: #E3F6E8;
+  color: #16A34A;
+}
+
+.icon-blue {
+  background-color: #E0F2FE;
+  color: #0284C7;
+}
+
+.icon-pink {
+  background-color: #FEE2E2;
+  color: #EA580C;
+}
+
+.about-feature-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.about-feature-desc {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4B5563;
+  line-height: 1.55;
+}
+
+/* タグの使い分け */
+.about-sub-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-top: -10px;
+  margin-bottom: 18px;
+}
+
+.about-tag-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.about-tag-box {
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.box-want {
+  background-color: #ECF7EE;
+}
+
+.box-avoid {
+  background-color: #FAF3DC;
+}
+
+.about-box-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.about-box-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pill-want {
+  background-color: #CEEFD6;
+}
+
+.pill-avoid {
+  background-color: #F6DF96;
+}
+
+/* 下部CTAボタン */
+.about-cta {
+  margin-top: 8px;
+}
+
+.about-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 280px;
+  padding: 13px 32px;
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: opacity 0.15s ease;
+}
+
+.about-cta-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .about-card {
+    padding: 32px 20px;
+  }
+
+  .about-catchcopy {
+    font-size: 24px;
+  }
+
+  .about-features,
+  .about-tag-boxes {
+    grid-template-columns: 1fr;
+  }
+}
+/* サイト説明ページのイラスト画像サイズ調整 */
+/* サイト説明ページのイラスト画像＋背景円 */
+.about-illustration-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%; /* 正方形を正円にする指定 */
+  padding: 18px;      /* 円の内側に余白を作ってイラストを収める */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.circle-green {
+  background-color: #E3F6E8;
+}
+
+.circle-blue {
+  background-color: #E0F2FE;
+}
+
+.circle-pink {
+  background-color: #FCE8E8;
+}
+
+.about-feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* =========================================
+   トップページ専用：中央ロゴ＆サブタイトル
+   ========================================= */
+.header-inner-top {
+  justify-content: flex-end;
+}
+
+.top-hero-brand {
+  text-align: center;
+  padding: 28px 16px 8px;
+}
+
+.top-hero-subtitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+
+.top-hero-logo {
+  font-size: 52px;
+  font-weight: 800;
+  color: #1E293B;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.top-hero-logo .logo-o {
+  color: #F97316;
+}
+/* ロゴの虫眼鏡アイコン調整 */
+.logo-o {
+  color: #F97316;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-magnifier {
+  width: 0.78em;
+  height: 0.78em;
+  transform: translateY(0.11em);
+  margin: 0 0.02em;
+}
+/* =========================================
+   マイページ（users/show）
+   ========================================= */
+.mypage {
+  padding: 12px 0 48px;
+}
+
+.mypage-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* 左サイドバー */
+.mypage-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mypage-card {
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  padding: 28px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.mypage-avatar {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mypage-avatar-img,
+.mypage-avatar-default {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mypage-username {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.mypage-stats-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.mypage-post-btn {
+  display: block;
+  width: 100%;
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 16px;
+  border-radius: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.mypage-post-btn:hover {
+  opacity: 0.9;
+}
+
+/* 下カード：もらったいいね合計 */
+.mypage-likes-card {
+  padding: 20px;
+}
+
+.received-likes-box {
+  background-color: #E3EFF5;
+  border-radius: 8px;
+  padding: 16px 12px;
+}
+
+.received-likes-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.received-likes-label i {
+  color: #EF4444;
+  font-size: 15px;
+}
+
+.received-likes-count {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1E5A78;
+  line-height: 1.2;
+}
+
+.mypage-edit-wrap {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #CBD5E1;
+}
+
+.mypage-edit-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+  text-decoration: underline;
+}
+
+.mypage-edit-link:hover {
+  opacity: 0.75;
+}
+
+/* 右メインカード：タブ＆2列グリッド */
+.mypage-main-card {
+  flex: 1;
+  min-width: 0;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  padding: 0 28px 32px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.mypage-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1.5px solid #CBD5E1;
+  margin: 0 -28px 24px;
+}
+
+.mypage-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 18px 16px 15px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #64748B;
+  cursor: pointer;
+  margin-bottom: -1.5px;
+  transition: all 0.15s ease;
+}
+
+.mypage-tab:hover {
+  color: #1E293B;
+}
+
+.mypage-tab.is-active {
+  color: #111827;
+  border-bottom-color: #1E5A78;
+}
+
+.mypage-tab-panel {
+  display: none;
+}
+
+.mypage-tab-panel.is-active {
+  display: block;
+}
+
+.mypage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.mypage-yado-card {
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.mypage-empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: #64748B;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .mypage-layout {
+    flex-direction: column;
+  }
+
+  .mypage-sidebar {
+    width: 100%;
+  }
+
+  .mypage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   新規投稿ページ（tweets/new）
+   ========================================= */
+.post-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4px 0 48px;
+}
+
+.post-page-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.post-card {
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  padding: 32px 36px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.post-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+.post-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-field {
+  margin-bottom: 20px;
+}
+
+.post-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.post-text-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  border: 1px solid #94A3B8;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #1E293B;
+}
+
+.post-text-input::placeholder,
+.post-price-input::placeholder,
+.post-textarea::placeholder {
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.post-text-input:focus,
+.post-price-input:focus,
+.post-textarea:focus {
+  outline: none;
+  border-color: #1E5A78;
+}
+
+/* 3エリアボタン */
+.post-area-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.post-area-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  background-color: #BAE6FD;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.post-area-btn:hover {
+  opacity: 0.88;
+}
+
+.post-area-btn.is-selected {
+  background-color: #1E5A78;
+  color: #FFFFFF;
+}
+
+/* 宿泊費入力 */
+.post-price-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #94A3B8;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 42px;
+}
+
+.post-price-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #1E293B;
+}
+
+.post-price-unit {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background-color: #E2E8F0;
+  color: #1E293B;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* 写真アップロード点線枠 */
+.post-upload-field {
+  flex: 1;
+  margin-bottom: 0;
+  display: flex;
+}
+
+.post-upload-box {
+  width: 100%;
+  min-height: 175px;
+  background-color: #E2E8F0;
+  border: 1.5px dashed #94A3B8;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.post-upload-box:hover {
+  background-color: #DCE3EC;
+}
+
+.post-upload-icon {
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.post-upload-main {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.post-upload-sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.post-image-preview {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* コスパ満足度3択 */
+.post-cospa-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.post-cospa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background-color: #F1F5F9;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.post-cospa-btn.is-selected {
+  background-color: #1E5A78;
+  color: #FFFFFF;
+}
+
+/* 8タグ複数選択 */
+.post-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.post-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #111827;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.post-tag-want {
+  background-color: #B9F3B2;
+}
+
+.post-tag-avoid {
+  background-color: #FDE99B;
+}
+
+.post-tag-pill.is-selected {
+  background-color: #FFFFFF;
+  border-color: #1E293B;
+}
+
+/* 本音レビュー欄＆投稿ボタン */
+.post-review-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 110px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #94A3B8;
+  border-radius: 6px;
+  resize: vertical;
+  color: #1E293B;
+}
+
+.post-submit-wrap {
+  margin-top: auto;
+}
+
+.post-submit-btn {
+  width: 100%;
+  height: 44px;
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.post-submit-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 820px) {
+  .post-card {
+    padding: 24px 20px;
+  }
+
+  .post-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+/* ヘッダーのボタンを画面の一番右端に寄せる */
+.header-inner {
+  max-width: none;
+  width: 100%;
+  padding: 16px 24px 16px 60px;
+}
+/* =========================================
+   YadoReal ロゴ（添付画像再現デザイン）
+   ========================================= */
+.brand-logo,
+.top-hero-logo {
+  font-family: "Poppins", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 700;
+  color: #162235;
+  letter-spacing: -0.035em;
+}
+
+.logo-o {
+  color: #F2571C;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-magnifier {
+  width: 0.72em;
+  height: 0.75em;
+  transform: translateY(0.14em);
+  margin: 0 -0.01em 0 0.01em;
+}
+/* 新規投稿ページのタグ選択時：ほかの選択ボタンと同じ色にする */
+.post-tag-pill.is-selected {
+  background-color: #1E5A78;
+  border-color: #1E5A78;
+  color: #FFFFFF;
+}
+/* トップページの条件タグ選択時：ほかの選択ボタンと同じ色にする */
+.tag-pill.is-selected {
+  background-color: #1E5A78;
+  border-color: #1E5A78;
+  color: #FFFFFF;
+}
+/* マイページ：自分の投稿の削除ボタン */
+.yado-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mypage-delete-btn {
+  background: none;
+  border: none;
+  color: #94A3B8;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 0.15s ease;
+}
+
+.mypage-delete-btn:hover {
+  color: #EF4444;
+}
+/* =========================================
+   宿詳細ページ（tweets/show）
+   ========================================= */
+.detail-page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 12px 0 48px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.detail-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-card {
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* 左上：写真比較スライダーカード */
+.detail-compare-card {
+  padding: 24px 28px 20px;
+}
+
+.detail-compare-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.compare-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.compare-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.compare-before {
+  clip-path: inset(0 50% 0 0);
+  z-index: 2;
+}
+
+.compare-img,
+.compare-official-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.compare-no-photo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.compare-no-photo i {
+  font-size: 28px;
+}
+
+.compare-badge {
+  position: absolute;
+  top: 10px;
+  background-color: rgba(15, 23, 42, 0.55);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.compare-badge-left {
+  left: 10px;
+}
+
+.compare-badge-right {
+  right: 10px;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: #FFFFFF;
+  z-index: 3;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #CBD5E1;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #334155;
+  font-size: 10px;
+}
+
+.compare-handle-line {
+  width: 1.5px;
+  height: 12px;
+  background-color: #334155;
+}
+
+/* いいねボタン */
+.detail-like-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.detail-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FCE7E7;
+  color: #EF4444;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 6px 18px;
+  border-radius: 6px;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.detail-like-btn:hover {
+  opacity: 0.88;
+}
+
+/* 左下：タグ・投稿者操作カード */
+.detail-sub-card {
+  flex: 1;
+  min-height: 110px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.detail-tags-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-tag {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 6px;
+  color: #111827;
+}
+
+.detail-tag-want {
+  background-color: #B9F3B2;
+}
+
+.detail-tag-avoid {
+  background-color: #FDE99B;
+}
+
+.detail-no-tags {
+  font-size: 13px;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.detail-owner-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.detail-owner-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E5A78;
+  text-decoration: underline;
+}
+
+.detail-owner-delete {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #EF4444;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 右カラム：宿情報＆口コミ一覧 */
+.detail-right {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.detail-area-badge {
+  display: inline-block;
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 5px 16px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.detail-hotel-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.detail-price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.detail-price-ast {
+  font-size: 15px;
+  margin-left: 1px;
+}
+
+.detail-cospa-badge {
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.detail-price-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-align: right;
+  margin-top: 4px;
+  margin-bottom: 22px;
+}
+
+.detail-reviews-heading {
+  font-size: 19px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.detail-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.detail-review-item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.detail-review-user {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #1E293B;
+  min-width: 72px;
+}
+
+.detail-review-body {
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.detail-bottom-action {
+  margin-top: auto;
+}
+
+.detail-post-btn {
+  display: block;
+  width: 100%;
+  background-color: #1E5A78;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 13px 20px;
+  border-radius: 9999px;
+  transition: opacity 0.15s ease;
+}
+
+.detail-post-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 860px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}

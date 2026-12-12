@@ -1,18 +1,238 @@
-<h1>マイページ
-<p>名前 : <%= @user.name %></p>
-<p>メールアドレス : <%= @user.email %></p>
-<p>プロフィール : <%= @user.profile %></p>
+<%
+  want_keywords = ["個別空調", "Wi-Fi", "禁煙", "水回り"]
+%>
 
-<% if current_user.id == @user.id %>
-  <%= link_to "編集する", edit_user_registration_path %>
-<% end %>
+<div class="mypage">
+  <div class="mypage-layout">
+    <!-- 左カラム：プロフィール＆いいね集計 -->
+    <aside class="mypage-sidebar">
+      <!-- 上カード：ユーザー情報 -->
+      <div class="mypage-card mypage-profile-card">
+        <div class="mypage-avatar">
+          <% if @user.image.attached? %>
+            <%= image_tag @user.image, alt: @user.name, class: "mypage-avatar-img" %>
+          <% else %>
+            <svg class="mypage-avatar-default" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="37" stroke="#111827" stroke-width="4.5"/>
+              <circle cx="40" cy="29" r="12" fill="#111827"/>
+              <path d="M17 65C21 53 29 48 40 48C51 48 59 53 63 65" fill="#111827"/>
+            </svg>
+          <% end %>
+        </div>
 
-<h2>ユーザーの投稿一覧</h2>
-<% @user.tweets.each do |t| %>
-  <%= t.user.name %>
-  <%= t.body %>
-<% end %>
-<%= link_to "Tweet一覧に戻る", tweets_path %>
-<% if @user.image.attached? %>
-     <%= image_tag  @user.image, size: '250x200'%>
-<% end %>
+        <h2 class="mypage-username"><%= @user.name.presence || "ゲストユーザー" %></h2>
+
+        <div class="mypage-stats-text">
+          <p>投稿数 ： <%= @my_tweets.count %>件</p>
+          <p>いいねした宿 ： <%= @liked_tweets.count %>件</p>
+        </div>
+
+        <% if user_signed_in? && current_user.id == @user.id %>
+          <%= link_to "新規投稿する", new_tweet_path, class: "mypage-post-btn" %>
+        <% end %>
+      </div>
+
+      <!-- 下カード：もらったいいね合計＆プロフィール編集 -->
+      <div class="mypage-card mypage-likes-card">
+        <div class="received-likes-box">
+          <p class="received-likes-label">
+            <i class="fa-solid fa-heart"></i> もらったいいね合計
+          </p>
+          <p class="received-likes-count"><%= @received_likes_count %>件</p>
+        </div>
+
+        <% if user_signed_in? && current_user.id == @user.id %>
+          <div class="mypage-edit-wrap">
+            <%= link_to "プロフィールを編集", edit_user_registration_path, class: "mypage-edit-link" %>
+          </div>
+        <% end %>
+      </div>
+    </aside>
+
+    <!-- 右カラム：タブ切り替え＆2列宿カード -->
+    <section class="mypage-main-card">
+      <div class="mypage-tabs">
+        <button type="button" class="mypage-tab is-active" data-tab="my-posts">
+          自分の投稿履歴
+        </button>
+        <button type="button" class="mypage-tab" data-tab="liked-posts">
+          いいねした宿
+        </button>
+      </div>
+
+      <!-- タブ①：自分の投稿履歴 -->
+      <div class="mypage-tab-panel is-active" id="panel-my-posts">
+        <% if @my_tweets.any? %>
+          <div class="mypage-grid">
+            <% @my_tweets.each do |t| %>
+              <article class="yado-card mypage-yado-card">
+                <%= link_to tweet_path(t.id), class: "yado-card-image-link" do %>
+                  <div class="yado-card-image">
+                    <% if t.image.attached? %>
+                      <%= image_tag t.image, alt: t.title %>
+                    <% else %>
+                      <div class="no-image-box">No Photo</div>
+                    <% end %>
+                  </div>
+                <% end %>
+
+                <div class="yado-card-body">
+                  <div class="yado-card-header">
+                    <div class="yado-title-area">
+                      <%= link_to t.title.presence || "名称未設定の宿", tweet_path(t.id), class: "yado-title" %>
+                      <% if t.area.present? %>
+                        <span class="yado-area-badge"><%= t.area %></span>
+                      <% end %>
+                    </div>
+                    <span class="cospa-badge">神コスパ</span>
+                  </div>
+
+                  <p class="yado-price">
+                    <% if t.price.present? %>
+                      ¥<%= number_with_delimiter(t.price) %> / 泊(1人)
+                    <% else %>
+                      価格未登録
+                    <% end %>
+                  </p>
+
+                  <div class="yado-card-tags">
+                    <% t.tags.each do |tag| %>
+                      <% tag_class = want_keywords.any? { |k| tag.name.include?(k) } ? "mini-tag-want" : "mini-tag-avoid" %>
+                      <span class="mini-tag <%= tag_class %>"><%= tag.name %></span>
+                    <% end %>
+                  </div>
+
+                  <p class="yado-comment"><%= t.body %></p>
+
+                  <div class="yado-card-footer">
+                    <span class="yado-date"><%= t.created_at.strftime("%Y.%-m") %></span>
+                    <div class="yado-footer-actions">
+                      <div class="yado-like">
+                        <% if user_signed_in? %>
+                          <% if current_user.already_liked?(t) %>
+                            <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
+                              <i class="fa-solid fa-heart"></i><span><%= t.likes.count %></span>
+                            <% end %>
+                          <% else %>
+                            <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
+                              <i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span>
+                            <% end %>
+                          <% end %>
+                        <% else %>
+                          <span class="like-btn"><i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span></span>
+                        <% end %>
+                      </div>
+
+                      <!-- ★追加：削除ボタン（本人のマイページのみ表示） -->
+                      <% if user_signed_in? && current_user.id == @user.id %>
+                        <%= button_to tweet_path(t.id), method: :delete, form: { data: { turbo_confirm: "この投稿を削除しますか？" } }, class: "mypage-delete-btn", title: "削除する" do %>
+                          <i class="fa-regular fa-trash-can"></i>
+                        <% end %>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="mypage-empty">
+            <p>まだ投稿した宿がありません。</p>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- タブ②：いいねした宿 -->
+      <div class="mypage-tab-panel" id="panel-liked-posts">
+        <% if @liked_tweets.any? %>
+          <div class="mypage-grid">
+            <% @liked_tweets.each do |t| %>
+              <article class="yado-card mypage-yado-card">
+                <%= link_to tweet_path(t.id), class: "yado-card-image-link" do %>
+                  <div class="yado-card-image">
+                    <% if t.image.attached? %>
+                      <%= image_tag t.image, alt: t.title %>
+                    <% else %>
+                      <div class="no-image-box">No Photo</div>
+                    <% end %>
+                  </div>
+                <% end %>
+
+                <div class="yado-card-body">
+                  <div class="yado-card-header">
+                    <div class="yado-title-area">
+                      <%= link_to t.title.presence || "名称未設定の宿", tweet_path(t.id), class: "yado-title" %>
+                      <% if t.area.present? %>
+                        <span class="yado-area-badge"><%= t.area %></span>
+                      <% end %>
+                    </div>
+                    <span class="cospa-badge">神コスパ</span>
+                  </div>
+
+                  <p class="yado-price">
+                    <% if t.price.present? %>
+                      ¥<%= number_with_delimiter(t.price) %> / 泊(1人)
+                    <% else %>
+                      価格未登録
+                    <% end %>
+                  </p>
+
+                  <div class="yado-card-tags">
+                    <% t.tags.each do |tag| %>
+                      <% tag_class = want_keywords.any? { |k| tag.name.include?(k) } ? "mini-tag-want" : "mini-tag-avoid" %>
+                      <span class="mini-tag <%= tag_class %>"><%= tag.name %></span>
+                    <% end %>
+                  </div>
+
+                  <p class="yado-comment"><%= t.body %></p>
+
+                  <div class="yado-card-footer">
+                    <span class="yado-date"><%= t.created_at.strftime("%Y.%-m") %></span>
+                    <div class="yado-like">
+                      <% if user_signed_in? %>
+                        <% if current_user.already_liked?(t) %>
+                          <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
+                            <i class="fa-solid fa-heart"></i><span><%= t.likes.count %></span>
+                          <% end %>
+                        <% else %>
+                          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
+                            <i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span>
+                          <% end %>
+                        <% end %>
+                      <% else %>
+                        <span class="like-btn"><i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span></span>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="mypage-empty">
+            <p>まだいいねした宿がありません。</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    const tabs = document.querySelectorAll(".mypage-tab");
+    const panels = document.querySelectorAll(".mypage-tab-panel");
+    if (!tabs.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("is-active"));
+        panels.forEach((p) => p.classList.remove("is-active"));
+
+        tab.classList.add("is-active");
+        const target = document.getElementById("panel-" + tab.dataset.tab);
+        if (target) target.classList.add("is-active");
+      });
+    });
+  });
+</script>

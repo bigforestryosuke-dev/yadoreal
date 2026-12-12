@@ -1,0 +1,73 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <% if flash[:alert].present? %>
+      <div class="auth-alert"><%= flash[:alert] %></div>
+    <% end %>
+
+    <div class="auth-columns">
+      <!-- 左側：ログイン -->
+      <div class="auth-col">
+        <h2 class="auth-heading">ログイン</h2>
+
+        <%= form_with model: login_user, url: session_path(:user), local: true, class: "auth-form" do |f| %>
+          <div class="auth-field">
+            <%= f.label :email, "メールアドレス", class: "auth-label" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "example@email.com", class: "auth-input" %>
+          </div>
+
+          <div class="auth-field">
+            <%= f.label :password, "パスワード", class: "auth-label" %>
+            <%= f.password_field :password, autocomplete: "current-password", placeholder: "•••••••••", class: "auth-input" %>
+          </div>
+
+          <div class="auth-submit-wrap">
+            <%= f.submit "ログインする", class: "auth-submit-btn" %>
+          </div>
+        <% end %>
+
+        <div class="auth-sub-link">
+          <%= link_to "パスワードをお忘れの方はこちら", new_user_password_path %>
+        </div>
+      </div>
+
+      <!-- 中央の縦線 -->
+      <div class="auth-divider"></div>
+
+      <!-- 右側：新規アカウント作成 -->
+      <div class="auth-col">
+        <h2 class="auth-heading">新規アカウント作成</h2>
+
+        <% if signup_user.errors.any? %>
+          <div class="auth-errors">
+            <ul>
+              <% signup_user.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <%= form_with model: signup_user, url: registration_path(:user), local: true, class: "auth-form" do |f| %>
+          <div class="auth-field">
+            <%= f.label :name, "ニックネーム", class: "auth-label" %>
+            <%= f.text_field :name, placeholder: "ヤド太郎", class: "auth-input" %>
+          </div>
+
+          <div class="auth-field">
+            <%= f.label :email, "メールアドレス", class: "auth-label" %>
+            <%= f.email_field :email, autocomplete: "email", placeholder: "example@email.com", class: "auth-input" %>
+          </div>
+
+          <div class="auth-field">
+            <%= f.label :password, "パスワード（6文字以上）", class: "auth-label" %>
+            <%= f.password_field :password, autocomplete: "new-password", placeholder: "•••••••••", class: "auth-input" %>
+          </div>
+
+          <div class="auth-submit-wrap">
+            <%= f.submit "新規登録する", class: "auth-submit-btn" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

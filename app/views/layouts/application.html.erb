@@ -1,46 +1,102 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Yadoreal" %></title>
+    <title><%= content_for(:title) || "YadoReal | 宣材写真じゃわからない、宿の『リアル』がわかる。" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Yadoreal">
+    <meta name="application-name" content="YadoReal">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-        <script src="https://kit.fontawesome.com/915c928c8b.js"  crossorigin="anonymous"></script> 
+    <!-- ロゴ用フォント（Poppins）の読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/915c928c8b.js" crossorigin="anonymous"></script>
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
- <body>
- <header>
-  <h1>YadoReal</h1>
-  <div class="header-list">
-   <ul>
-    <% if user_signed_in? %>
-     <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
-    <% else %>
-     <li><%= link_to "新規登録", new_user_registration_path %></li>
-     <li><%= link_to "ログイン", new_user_session_path %></li>
+  <body>
+    <% is_top_page = current_page?(root_path) || current_page?(tweets_path) %>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <%= link_to root_path, class: "brand-link" do %>
+            <div class="brand-logo">
+              Yad<span class="logo-o"><svg class="logo-magnifier" viewBox="0 0 42 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="o"><circle cx="17.5" cy="18.5" r="11.5" stroke="currentColor" stroke-width="6.2"/><line x1="31.5" y1="32.5" x2="36.5" y2="37.5" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></span>Real
+            </div>
+            <p class="brand-subtitle">公式写真じゃわからない、宿の『リアル』がわかる。</p>
+          <% end %>
+        </div>
+
+        <nav class="header-nav">
+          <ul>
+            <% if controller_name == "tweets" && action_name == "show" %>
+              <li><%= link_to "宿一覧", tweets_path, class: "nav-btn nav-btn-outline" %></li>
+              <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
+              <li><%= link_to "新規投稿", new_tweet_path, class: "nav-btn nav-btn-outline" %></li>
+              <% if user_signed_in? %>
+                <li><%= link_to "マイページ", user_path(current_user.id), class: "nav-btn nav-btn-outline" %></li>
+              <% else %>
+                <li><%= link_to "ログイン", new_user_session_path, class: "nav-btn nav-btn-outline" %></li>
+              <% end %>
+            <% elsif controller_name == "tweets" && (action_name == "new" || action_name == "create") %>
+              <li><%= link_to "トップページ", tweets_path, class: "nav-btn nav-btn-outline" %></li>
+              <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
+              <% if user_signed_in? %>
+                <li><%= link_to "マイページ", user_path(current_user.id), class: "nav-btn nav-btn-outline" %></li>
+              <% end %>
+            <% elsif controller_name == "users" && action_name == "show" %>
+              <li><%= link_to "一覧へ戻る", tweets_path, class: "nav-btn nav-btn-outline" %></li>
+              <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
+              <% if user_signed_in? %>
+                <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn nav-btn-outline" %></li>
+              <% end %>
+            <% else %>
+              <% if current_page?(about_path) %>
+                <li><%= link_to "一覧へ戻る", tweets_path, class: "nav-btn nav-btn-outline" %></li>
+              <% else %>
+                <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
+              <% end %>
+
+              <% if devise_controller? && (controller_name == "sessions" || controller_name == "registrations") %>
+                <li><%= link_to "宿一覧へ戻る", tweets_path, class: "nav-btn nav-btn-outline" %></li>
+              <% elsif user_signed_in? %>
+                <li><%= link_to "新規投稿", new_tweet_path, class: "nav-btn nav-btn-solid" %></li>
+                <li><%= link_to "マイページ", user_path(current_user.id), class: "nav-btn nav-btn-outline" %></li>
+                <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn nav-btn-outline" %></li>
+              <% else %>
+                <li><%= link_to "新規登録", new_user_registration_path, class: "nav-btn nav-btn-solid" %></li>
+                <li><%= link_to "ログイン", new_user_session_path, class: "nav-btn nav-btn-outline" %></li>
+              <% end %>
+            <% end %>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <% if is_top_page %>
+      <div class="top-hero-brand">
+        <p class="top-hero-subtitle">公式写真じゃわからない、宿の『リアル』がわかる。</p>
+        <h1 class="top-hero-logo">
+          Yad<span class="logo-o"><svg class="logo-magnifier" viewBox="0 0 42 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="o"><circle cx="17.5" cy="18.5" r="11.5" stroke="currentColor" stroke-width="6.2"/><line x1="31.5" y1="32.5" x2="36.5" y2="37.5" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></span>Real
+        </h1>
+      </div>
     <% end %>
-   </ul>
-  </div>
- </header>
- <main>
-  <%= yield %>
- </main>
-</body>
+
+    <main class="main-container">
+      <%= yield %>
+    </main>
+  </body>
 </html>

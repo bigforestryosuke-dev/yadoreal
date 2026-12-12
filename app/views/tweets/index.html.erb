@@ -1,59 +1,169 @@
-<h3>一覧ページ</h3>
+<%
+  areas = ["熱海", "箱根", "沖縄"]
+  want_tags = ["個別空調", "Wi-Fi強め", "禁煙", "水回り綺麗"]
+  avoid_tags = ["ベッド硬め", "壁薄め / 音漏れ注意", "アメニティ持参推奨", "ユニットバス"]
+  selected_area = params[:area].to_s
+  selected_tags = Array(params[:tag_names])
+%>
 
+<div class="top-page">
+  <!-- 検索・絞り込みパネル -->
+  <section class="filter-panel">
+    <%= form_with url: tweets_path, method: :get, local: true, id: "filter-form" do %>
+      <!-- 1行目：キーワード検索 ＋ 3エリアボタン -->
+      <div class="filter-row-top">
+        <div class="search-input-wrap">
+          <%= text_field_tag :search, params[:search], placeholder: "宿名・キーワードで検索", class: "search-input" %>
+        </div>
 
-<h3>投稿を検索</h3>
- <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
-   <%= text_field_tag :search %>
-    <% Tag.all.each do |t| %>
-        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+        <div class="area-buttons">
+          <% areas.each do |area_name| %>
+            <% is_selected = (selected_area == area_name) %>
+            <label class="area-pill <%= 'is-active' if is_selected %>">
+              <%= check_box_tag :area, area_name, is_selected, class: "hidden-check area-check" %>
+              <span><%= area_name %></span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- 2行目：欲しい条件（快適系4タグ） -->
+      <div class="filter-row-tags">
+        <span class="tag-group-label label-want">欲しい条件</span>
+        <div class="tag-pills">
+          <% want_tags.each do |tag_name| %>
+            <% is_checked = selected_tags.include?(tag_name) %>
+            <label class="tag-pill tag-want <%= 'is-selected' if is_checked %>">
+              <%= check_box_tag "tag_names[]", tag_name, is_checked, class: "hidden-check tag-check" %>
+              <span><%= tag_name %></span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- 3行目：避けたい条件（注意系4タグ） -->
+      <div class="filter-row-tags">
+        <span class="tag-group-label label-avoid">避けたい条件</span>
+        <div class="tag-pills">
+          <% avoid_tags.each do |tag_name| %>
+            <% is_checked = selected_tags.include?(tag_name) %>
+            <label class="tag-pill tag-avoid <%= 'is-selected' if is_checked %>">
+              <%= check_box_tag "tag_names[]", tag_name, is_checked, class: "hidden-check tag-check" %>
+              <span><%= tag_name %></span>
+            </label>
+          <% end %>
+        </div>
+      </div>
     <% end %>
-   <%= submit_tag '検索する'  %>
-<% end %>
-<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
-    <%= text_field_tag :tag %>
-    <%= submit_tag 'タグを追加' %>
-<% end %>
+  </section>
 
+  <!-- 一覧見出し -->
+  <h2 class="section-heading">
+    <%= selected_area.present? ? "#{selected_area}の宿一覧" : "すべての宿一覧" %>
+  </h2>
 
-<%= link_to "新規投稿へ", new_tweet_path %>
-
-
-<div class="tweets-container">
-<% if user_signed_in? %>
-  <%= link_to "マイページへ", user_path(current_user.id) %>
-<% end %>
-  <% @tweets.each do |t| %>
-    <% if t.user.image.attached? %>
-     <%= image_tag  t.user.image, size: '250x200'%>
-  <% end %>
-    <div class="tweet">
-      <%= t.title %>
-      <%= t.area %>
-      <%= t.price %>
-      <% if t.image.attached? %>
-            <%= image_tag t.image, size: '250x200'%>
-        <% end %>
-
-      <%= t.body %>
-      <% if user_signed_in? %>
-      <% if current_user.already_liked?(t) %>
-          <%= link_to tweet_like_path(id: t.id, tweet_id: t.id),data: { turbo_method: :delete } do %>
-              <p>いいねを取り消す</p><%= t.likes.count %>
+  <!-- 宿カード4列グリッド -->
+  <% if @tweets.any? %>
+    <div class="yado-grid">
+      <% @tweets.each do |t| %>
+        <article class="yado-card">
+          <%= link_to tweet_path(t.id), class: "yado-card-image-link" do %>
+            <div class="yado-card-image">
+              <% if t.image.attached? %>
+                <%= image_tag t.image, alt: t.title %>
+              <% else %>
+                <div class="no-image-box">No Photo</div>
+              <% end %>
+            </div>
           <% end %>
-      <% else %>
-          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
-              <p>いいね</p><%= t.likes.count %>
-          <% end %>
+
+          <div class="yado-card-body">
+            <!-- 宿名 ＋ エリア ＋ コスパバッジ -->
+            <div class="yado-card-header">
+              <div class="yado-title-area">
+                <%= link_to t.title.presence || "名称未設定の宿", tweet_path(t.id), class: "yado-title" %>
+                <% if t.area.present? %>
+                  <span class="yado-area-badge"><%= t.area %></span>
+                <% end %>
+              </div>
+              <span class="cospa-badge">神コスパ</span>
+            </div>
+
+            <!-- 宿泊価格 -->
+            <p class="yado-price">
+              <% if t.price.present? %>
+                ¥<%= number_with_delimiter(t.price) %> / 泊(1人)
+              <% else %>
+                価格未登録
+              <% end %>
+            </p>
+
+            <!-- タグ一覧 -->
+            <div class="yado-card-tags">
+              <% t.tags.each do |tag| %>
+                <% tag_class = want_tags.include?(tag.name) ? "mini-tag-want" : "mini-tag-avoid" %>
+                <span class="mini-tag <%= tag_class %>"><%= tag.name %></span>
+              <% end %>
+            </div>
+
+            <!-- 口コミ本文 -->
+            <p class="yado-comment"><%= t.body %></p>
+
+            <!-- 下部：年月 ＆ いいねボタン -->
+            <div class="yado-card-footer">
+              <span class="yado-date"><%= t.created_at.strftime("%Y.%-m") %></span>
+
+              <div class="yado-like">
+                <% if user_signed_in? %>
+                  <% if current_user.already_liked?(t) %>
+                    <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
+                      <i class="fa-solid fa-heart"></i><span><%= t.likes.count %></span>
+                    <% end %>
+                  <% else %>
+                    <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
+                      <i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span>
+                    <% end %>
+                  <% end %>
+                <% else %>
+                  <span class="like-btn"><i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span></span>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </article>
       <% end %>
-  <% else %>
-      <p>いいねの数 = </p><%= t.likes.count %>
-  <% end %>
-       <%= t.created_at %>
-    <%= link_to "詳細へ", tweet_path(t.id) %>
-     <%= link_to "編集する", edit_tweet_path(t.id) %>
-      <%= button_to "削除する", tweet_path(t.id), method: :delete %>  
     </div>
-
+  <% else %>
+    <div class="empty-state">
+      <p>条件に一致する宿がまだありません。</p>
+    </div>
   <% end %>
-
 </div>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    const form = document.getElementById("filter-form");
+    if (!form) return;
+
+    // エリアボタンは単一選択（同じボタンを押したら解除）
+    const areaChecks = form.querySelectorAll(".area-check");
+    areaChecks.forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+          areaChecks.forEach((other) => {
+            if (other !== checkbox) other.checked = false;
+          });
+        }
+        form.requestSubmit();
+      });
+    });
+
+    // タグボタンはクリックで即絞り込み
+    const tagChecks = form.querySelectorAll(".tag-check");
+    tagChecks.forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        form.requestSubmit();
+      });
+    });
+  });
+</script>
