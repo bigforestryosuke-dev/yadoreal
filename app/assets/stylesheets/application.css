@@ -1970,3 +1970,46 @@ a {
     gap: 14px;
   }
 }
+/* スマホ時の検索窓潰れ・条件ラベル横並びの追加修正 */
+@media (max-width: 768px) {
+  /* 1. 検索窓を1行目いっぱいに広げ、エリア3ボタンを2行目に落とす */
+  .main-container div:has(> form),
+  .main-container form:has(input[type="text"]),
+  .main-container form:has(input[type="search"]) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .main-container div:has(> form) > form,
+  .main-container div:has(> form) > div:has(input),
+  .main-container form input[type="text"],
+  .main-container form input[type="search"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .main-container div:has(> form) > div:not(:has(input)) {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  /* 2. 「欲しい条件」「避けたい条件」を上に、タグ群を下に並べる */
+  div:not(.main-container):has(> div:has(> form)) > div:not(:has(> form)) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  div:not(.main-container):has(> div:has(> form)) > div:not(:has(> form)) > *:first-child {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    margin-bottom: 2px !important;
+  }
+}
