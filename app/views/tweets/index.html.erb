@@ -7,6 +7,12 @@
 %>
 
 <div class="top-page">
+  <!-- PC版トップ専用：中央キャッチコピー＆ビッグロゴ -->
+  <div class="pc-hero-brand">
+    <p class="pc-hero-tagline">公式写真じゃわからない、宿の『リアル』がわかる。</p>
+    <div class="pc-hero-logo">Yad<span class="logo-magnifier" aria-hidden="true"></span>Real</div>
+  </div>
+
   <!-- 検索・絞り込みパネル -->
   <section class="filter-panel">
     <%= form_with url: tweets_path, method: :get, local: true, id: "filter-form" do %>

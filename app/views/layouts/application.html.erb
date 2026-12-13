@@ -1,102 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
-    <title><%= content_for(:title) || "YadoReal | 宣材写真じゃわからない、宿の『リアル』がわかる。" %></title>
+    <title>YadoReal | 宣材写真じゃわからない、宿の『リアル』がわかる。</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="YadoReal">
-    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= yield :head %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <!-- ロゴ用フォント（Poppins）の読み込み -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
-    <script src="https://kit.fontawesome.com/915c928c8b.js" crossorigin="anonymous"></script>
-
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <% is_top_page = current_page?(root_path) || current_page?(tweets_path) %>
-
     <header class="site-header">
       <div class="header-inner">
-        <div class="header-brand">
-          <%= link_to root_path, class: "brand-link" do %>
-            <div class="brand-logo">
-              Yad<span class="logo-o"><svg class="logo-magnifier" viewBox="0 0 42 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="o"><circle cx="17.5" cy="18.5" r="11.5" stroke="currentColor" stroke-width="6.2"/><line x1="31.5" y1="32.5" x2="36.5" y2="37.5" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></span>Real
-            </div>
-            <p class="brand-subtitle">公式写真じゃわからない、宿の『リアル』がわかる。</p>
+        <!-- スマホ専用：左上の三本線（ハンバーガー）ボタン -->
+        <button type="button" class="mobile-menu-trigger" id="mobileMenuOpen" aria-label="メニューを開く">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- ロゴ＆サブタイトル（PC・スマホ共通） -->
+        <div class="brand-area">
+          <%= link_to "/", class: "brand-logo-link" do %>
+            <span class="brand-logo">Yad<span class="logo-magnifier" aria-hidden="true"></span>Real</span>
           <% end %>
+          <p class="brand-subtitle">宣材写真じゃわからない、宿の『リアル』がわかる。</p>
         </div>
 
+        <!-- PC専用：従来のナビゲーション -->
         <nav class="header-nav">
           <ul>
-            <% if controller_name == "tweets" && action_name == "show" %>
-              <li><%= link_to "宿一覧", tweets_path, class: "nav-btn nav-btn-outline" %></li>
-              <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
-              <li><%= link_to "新規投稿", new_tweet_path, class: "nav-btn nav-btn-outline" %></li>
-              <% if user_signed_in? %>
-                <li><%= link_to "マイページ", user_path(current_user.id), class: "nav-btn nav-btn-outline" %></li>
-              <% else %>
-                <li><%= link_to "ログイン", new_user_session_path, class: "nav-btn nav-btn-outline" %></li>
-              <% end %>
-            <% elsif controller_name == "tweets" && (action_name == "new" || action_name == "create") %>
-              <li><%= link_to "トップページ", tweets_path, class: "nav-btn nav-btn-outline" %></li>
-              <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
-              <% if user_signed_in? %>
-                <li><%= link_to "マイページ", user_path(current_user.id), class: "nav-btn nav-btn-outline" %></li>
-              <% end %>
-            <% elsif controller_name == "users" && action_name == "show" %>
-              <li><%= link_to "一覧へ戻る", tweets_path, class: "nav-btn nav-btn-outline" %></li>
-              <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
-              <% if user_signed_in? %>
-                <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn nav-btn-outline" %></li>
-              <% end %>
+            <li><%= link_to "サイト説明", "/about", class: "nav-btn nav-btn-outline" %></li>
+            <% if user_signed_in? %>
+              <li><%= link_to "新規投稿", "/tweets/new", class: "nav-btn nav-btn-primary" %></li>
+              <li><%= link_to "マイページ", user_path(current_user), class: "nav-btn nav-btn-outline" %></li>
+              <li>
+                <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn nav-btn-outline nav-logout-btn" %>
+              </li>
             <% else %>
-              <% if current_page?(about_path) %>
-                <li><%= link_to "一覧へ戻る", tweets_path, class: "nav-btn nav-btn-outline" %></li>
-              <% else %>
-                <li><%= link_to "サイト説明", about_path, class: "nav-btn nav-btn-outline" %></li>
-              <% end %>
-
-              <% if devise_controller? && (controller_name == "sessions" || controller_name == "registrations") %>
-                <li><%= link_to "宿一覧へ戻る", tweets_path, class: "nav-btn nav-btn-outline" %></li>
-              <% elsif user_signed_in? %>
-                <li><%= link_to "新規投稿", new_tweet_path, class: "nav-btn nav-btn-solid" %></li>
-                <li><%= link_to "マイページ", user_path(current_user.id), class: "nav-btn nav-btn-outline" %></li>
-                <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-btn nav-btn-outline" %></li>
-              <% else %>
-                <li><%= link_to "新規登録", new_user_registration_path, class: "nav-btn nav-btn-solid" %></li>
-                <li><%= link_to "ログイン", new_user_session_path, class: "nav-btn nav-btn-outline" %></li>
-              <% end %>
+              <li><%= link_to "新規登録", new_user_registration_path, class: "nav-btn nav-btn-dark" %></li>
+              <li><%= link_to "ログイン", new_user_session_path, class: "nav-btn nav-btn-outline" %></li>
             <% end %>
           </ul>
         </nav>
+
+        <!-- スマホ専用：右上のクイックボタン -->
+        <div class="mobile-header-actions">
+          <% if user_signed_in? %>
+            <%= link_to "新規投稿", "/tweets/new", class: "mobile-top-btn mobile-top-btn-primary" %>
+          <% else %>
+            <%= link_to "ログイン", new_user_session_path, class: "mobile-top-btn mobile-top-btn-text" %>
+            <%= link_to "新規登録", new_user_registration_path, class: "mobile-top-btn mobile-top-btn-primary" %>
+          <% end %>
+        </div>
       </div>
     </header>
 
-    <% if is_top_page %>
-      <div class="top-hero-brand">
-        <p class="top-hero-subtitle">公式写真じゃわからない、宿の『リアル』がわかる。</p>
-        <h1 class="top-hero-logo">
-          Yad<span class="logo-o"><svg class="logo-magnifier" viewBox="0 0 42 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="o"><circle cx="17.5" cy="18.5" r="11.5" stroke="currentColor" stroke-width="6.2"/><line x1="31.5" y1="32.5" x2="36.5" y2="37.5" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/></svg></span>Real
-        </h1>
+    <!-- スマホ専用：左から開くサイドバー（ドロワーメニュー） -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-header">
+        <button type="button" class="mobile-drawer-close" id="mobileMenuClose" aria-label="メニューを閉じる">
+          ✕
+        </button>
       </div>
-    <% end %>
+
+      <!-- 上段の2ボタン（ログイン / 新規登録 または 新規投稿 / マイページ） -->
+      <div class="mobile-drawer-auth">
+        <% if user_signed_in? %>
+          <%= link_to "新規投稿する", "/tweets/new", class: "drawer-auth-btn drawer-auth-fill" %>
+          <%= link_to "マイページ", user_path(current_user), class: "drawer-auth-btn drawer-auth-outline" %>
+        <% else %>
+          <%= link_to "ログイン", new_user_session_path, class: "drawer-auth-btn drawer-auth-outline" %>
+          <%= link_to "新規登録", new_user_registration_path, class: "drawer-auth-btn drawer-auth-fill" %>
+        <% end %>
+      </div>
+
+      <!-- メインメニュー（太字） -->
+      <ul class="mobile-drawer-main-links">
+        <li><%= link_to "宿一覧（トップ）", "/" %></li>
+        <li><%= link_to "リアルを投稿する", "/tweets/new" %></li>
+        <li><%= link_to "サイト説明・使い方", "/about" %></li>
+      </ul>
+
+      <hr class="mobile-drawer-divider">
+
+      <!-- サブメニュー（エリア別ショートカット・ログアウト） -->
+      <ul class="mobile-drawer-sub-links">
+        <li><%= link_to "熱海の宿を探す", "/?area=熱海" %></li>
+        <li><%= link_to "箱根の宿を探す", "/?area=箱根" %></li>
+        <li><%= link_to "沖縄の宿を探す", "/?area=沖縄" %></li>
+        <% if user_signed_in? %>
+          <li>
+            <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "drawer-logout-btn" %>
+          </li>
+        <% end %>
+      </ul>
+    </aside>
 
     <main class="main-container">
       <%= yield %>
     </main>
+
+    <!-- サイドバー開閉用スクリプト（Turbo遷移対応） -->
+    <script>
+      document.addEventListener("click", function(e) {
+        const drawer = document.getElementById("mobileDrawer");
+        const overlay = document.getElementById("mobileDrawerOverlay");
+        if (!drawer || !overlay) return;
+
+        if (e.target.closest("#mobileMenuOpen")) {
+          drawer.classList.add("is-open");
+          overlay.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        } else if (
+          e.target.closest("#mobileMenuClose") ||
+          e.target.id === "mobileDrawerOverlay" ||
+          e.target.closest(".mobile-drawer a")
+        ) {
+          drawer.classList.remove("is-open");
+          overlay.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+      });
+    </script>
   </body>
 </html>
