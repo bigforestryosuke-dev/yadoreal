@@ -1,53 +1,173 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<div class="profile-edit-page">
+  <div class="pe-container">
+    <h1 class="pe-heading">プロフィールを編集</h1>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
-<div class="field">
-    <%= f.label :name %><br />
-    <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
+    <div class="pe-card">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "pe-form" }) do |f| %>
+        <% if resource.errors.any? %>
+          <div class="pe-error-box">
+            <%= render "devise/shared/error_messages", resource: resource %>
+          </div>
+        <% end %>
+
+        <!-- 上段：プロフィール画像設定 -->
+        <div class="pe-avatar-section">
+          <div class="pe-avatar-wrap">
+            <div class="pe-avatar-circle" id="peAvatarCircle" data-has-original="<%= resource.image.attached? %>">
+              <% if resource.image.attached? %>
+                <%= image_tag resource.image, alt: "プロフィール画像", class: "pe-avatar-img", id: "peAvatarPreviewImg", data: { original_src: url_for(resource.image) } %>
+                <svg class="pe-avatar-default" id="peAvatarDefaultSvg" viewBox="0 0 96 96" fill="none" style="display: none;" aria-hidden="true">
+                  <circle cx="48" cy="35" r="15" fill="#94A3B8"/>
+                  <path d="M22 76C25 60 35 53 48 53C61 53 71 60 74 76" fill="#94A3B8"/>
+                </svg>
+              <% else %>
+                <img src="" alt="プロフィール画像プレビュー" class="pe-avatar-img" id="peAvatarPreviewImg" style="display: none;" data-original-src="">
+                <svg class="pe-avatar-default" id="peAvatarDefaultSvg" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <circle cx="48" cy="35" r="15" fill="#94A3B8"/>
+                  <path d="M22 76C25 60 35 53 48 53C61 53 71 60 74 76" fill="#94A3B8"/>
+                </svg>
+              <% end %>
+            </div>
+
+            <!-- 右下の小さなカメラアイコン（クリックで画像選択） -->
+            <label for="peImageInput" class="pe-avatar-camera" title="画像を変更する">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </label>
+          </div>
+
+          <div class="pe-avatar-info">
+            <p class="pe-avatar-title">プロフィール画像</p>
+            <p class="pe-avatar-note">推奨サイズ：JPG, PNG / 最大 2MB</p>
+            <div class="pe-avatar-buttons">
+              <%= f.file_field :image, id: "peImageInput", accept: "image/png,image/jpeg,image/webp", class: "pe-file-input" %>
+              <label for="peImageInput" class="pe-btn pe-btn-primary">画像を変更する</label>
+              <button type="button" class="pe-btn pe-btn-outline" id="peClearImageBtn">削除する</button>
+            </div>
+            <p class="pe-file-status" id="peFileStatus"></p>
+          </div>
+        </div>
+
+        <hr class="pe-divider">
+
+        <!-- 下段：左右2カラム構成 -->
+        <div class="pe-form-grid">
+          <!-- 左カラム：基本プロフィール -->
+          <div class="pe-col-left">
+            <div class="pe-field">
+              <div class="pe-label-row">
+                <%= f.label :name, "ユーザー名", class: "pe-label" %>
+                <span class="pe-badge pe-badge-required">必須</span>
+              </div>
+              <%= f.text_field :name, autocomplete: "name", placeholder: "ヤド太郎", class: "pe-input" %>
+            </div>
+
+            <div class="pe-field">
+              <div class="pe-label-row">
+                <%= f.label :profile, "自己紹介", class: "pe-label" %>
+                <span class="pe-badge pe-badge-optional">任意</span>
+              </div>
+              <%= f.text_area :profile, rows: 4, placeholder: "例：安くて快適な宿を探してます！", class: "pe-textarea" %>
+            </div>
+
+            <div class="pe-field pe-field-last">
+              <div class="pe-label-row">
+                <%= f.label :email, "メールアドレス", class: "pe-label" %>
+                <span class="pe-badge pe-badge-required">必須</span>
+              </div>
+              <%= f.email_field :email, autocomplete: "email", placeholder: "example@email.com", class: "pe-input" %>
+            </div>
+          </div>
+
+          <!-- 右カラム：パスワード変更＆保存ボタン -->
+          <div class="pe-col-right">
+            <p class="pe-section-title">パスワード変更（変更しない場合は空欄のまま）</p>
+
+            <div class="pe-password-box">
+              <div class="pe-password-grid">
+                <div class="pe-field pe-field-compact">
+                  <%= f.label :password, "新しいパスワード（#{@minimum_password_length || 6}文字以上）", class: "pe-sublabel" %>
+                  <%= f.password_field :password, autocomplete: "new-password", placeholder: "新しいパスワードを入力", class: "pe-input" %>
+                </div>
+
+                <div class="pe-field pe-field-compact">
+                  <%= f.label :password_confirmation, "新しいパスワード（確認）", class: "pe-sublabel" %>
+                  <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "確認のため再入力", class: "pe-input" %>
+                </div>
+              </div>
+            </div>
+
+            <div class="pe-field pe-current-password">
+              <%= f.label :current_password, "現在のパスワード（必須）", class: "pe-label" %>
+              <p class="pe-field-note">※変更を保存するには現在のパスワードが必要です</p>
+              <%= f.password_field :current_password, autocomplete: "current-password", placeholder: "現在のパスワードを入力", class: "pe-input" %>
+            </div>
+
+            <div class="pe-actions">
+              <%= f.submit "変更を保存する", class: "pe-btn pe-btn-primary pe-action-btn" %>
+              <%= link_to "キャンセルして戻る", user_path(resource), class: "pe-btn pe-btn-outline pe-action-btn" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
   </div>
-  <div class="field">
-        <%= f.label :image %>
-        <%= f.file_field :image %>
-      </div>
-  <div class="field">
-    <%= f.label :profile %><br />
-    <%= f.text_area :profile, autofocus: true %>
-  </div>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+</div>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
+<!-- 画像選択時の即時プレビュー＆選択取り消し用スクリプト -->
+<script>
+  if (!window.__peEventsBound) {
+    window.__peEventsBound = true;
 
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
-    <% end %>
-  </div>
+    document.addEventListener("change", function(e) {
+      if (e.target.id !== "peImageInput") return;
+      const input = e.target;
+      const img = document.getElementById("peAvatarPreviewImg");
+      const svg = document.getElementById("peAvatarDefaultSvg");
+      const status = document.getElementById("peFileStatus");
+      if (!input.files || !input.files[0] || !img || !svg) return;
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        img.src = ev.target.result;
+        img.style.display = "block";
+        svg.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+      if (status) status.textContent = "選択中：" + file.name + "（保存すると反映されます）";
+    });
 
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest("#peClearImageBtn")) return;
+      const input = document.getElementById("peImageInput");
+      const img = document.getElementById("peAvatarPreviewImg");
+      const svg = document.getElementById("peAvatarDefaultSvg");
+      const circle = document.getElementById("peAvatarCircle");
+      const status = document.getElementById("peFileStatus");
+      if (!input || !img || !svg || !circle) return;
 
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
+      const hadSelection = input.value !== "";
+      input.value = "";
+      const originalSrc = img.dataset.originalSrc || "";
 
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+      if (circle.dataset.hasOriginal === "true" && originalSrc) {
+        img.src = originalSrc;
+        img.style.display = "block";
+        svg.style.display = "none";
+        if (status) {
+          status.textContent = hadSelection
+            ? "新しく選択した画像を取り消しました。"
+            : "登録済み画像を削除したい場合は、別の画像に変更するかサーバー側の削除処理を追加してください。";
+        }
+      } else {
+        img.src = "";
+        img.style.display = "none";
+        svg.style.display = "block";
+        if (status) status.textContent = hadSelection ? "画像の選択を取り消しました。" : "";
+      }
+    });
+  }
+</script>

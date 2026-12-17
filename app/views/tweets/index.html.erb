@@ -1,6 +1,7 @@
 <%
   areas = ["熱海", "箱根", "沖縄"]
   want_tags = ["個別空調", "Wi-Fi強め", "禁煙", "水回り綺麗"]
+  want_color_tags = ["個別空調", "Wi-Fi強め", "Wi-Fi・電波サクサク", "禁煙", "水回り綺麗", "水回り清潔"]
   avoid_tags = ["ベッド硬め", "壁薄め / 音漏れ注意", "アメニティ持参推奨", "ユニットバス"]
   selected_area = params[:area].to_s
   selected_tags = Array(params[:tag_names])
@@ -107,7 +108,7 @@
             <!-- タグ一覧 -->
             <div class="yado-card-tags">
               <% t.tags.each do |tag| %>
-                <% tag_class = want_tags.include?(tag.name) ? "mini-tag-want" : "mini-tag-avoid" %>
+                <% tag_class = want_color_tags.include?(tag.name) ? "mini-tag-want" : "mini-tag-avoid" %>
                 <span class="mini-tag <%= tag_class %>"><%= tag.name %></span>
               <% end %>
             </div>
@@ -115,7 +116,7 @@
             <!-- 口コミ本文 -->
             <p class="yado-comment"><%= t.body %></p>
 
-            <!-- 下部：年月 ＆ いいねボタン -->
+            <!-- 下部：年月 ＆ いいねボタン（ハートSVG＋件数） -->
             <div class="yado-card-footer">
               <span class="yado-date"><%= t.created_at.strftime("%Y.%-m") %></span>
 
@@ -123,15 +124,26 @@
                 <% if user_signed_in? %>
                   <% if current_user.already_liked?(t) %>
                     <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
-                      <i class="fa-solid fa-heart"></i><span><%= t.likes.count %></span>
+                      <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>
+                      </svg>
+                      <span class="like-count"><%= t.likes.count %></span>
                     <% end %>
                   <% else %>
                     <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
-                      <i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span>
+                      <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="like-count"><%= t.likes.count %></span>
                     <% end %>
                   <% end %>
                 <% else %>
-                  <span class="like-btn"><i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span></span>
+                  <span class="like-btn">
+                    <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="like-count"><%= t.likes.count %></span>
+                  </span>
                 <% end %>
               </div>
             </div>

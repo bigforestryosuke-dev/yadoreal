@@ -35,9 +35,7 @@
       <!-- 下カード：もらったいいね合計＆プロフィール編集 -->
       <div class="mypage-card mypage-likes-card">
         <div class="received-likes-box">
-          <p class="received-likes-label">
-            <i class="fa-solid fa-heart"></i> もらったいいね合計
-          </p>
+          <p class="received-likes-label">もらったいいね合計</p>
           <p class="received-likes-count"><%= @received_likes_count %>件</p>
         </div>
 
@@ -111,22 +109,39 @@
                         <% if user_signed_in? %>
                           <% if current_user.already_liked?(t) %>
                             <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
-                              <i class="fa-solid fa-heart"></i><span><%= t.likes.count %></span>
+                              <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>
+                              </svg>
+                              <span class="like-count"><%= t.likes.count %></span>
                             <% end %>
                           <% else %>
                             <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
-                              <i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span>
+                              <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                              </svg>
+                              <span class="like-count"><%= t.likes.count %></span>
                             <% end %>
                           <% end %>
                         <% else %>
-                          <span class="like-btn"><i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span></span>
+                          <span class="like-btn">
+                            <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="like-count"><%= t.likes.count %></span>
+                          </span>
                         <% end %>
                       </div>
 
-                      <!-- ★追加：削除ボタン（本人のマイページのみ表示） -->
+                      <!-- 削除ボタン（本人のマイページのみ表示） -->
                       <% if user_signed_in? && current_user.id == @user.id %>
                         <%= button_to tweet_path(t.id), method: :delete, form: { data: { turbo_confirm: "この投稿を削除しますか？" } }, class: "mypage-delete-btn", title: "削除する" do %>
-                          <i class="fa-regular fa-trash-can"></i>
+                          <svg class="trash-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 6h18"/>
+                            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                            <path d="M10 11v6"/>
+                            <path d="M14 11v6"/>
+                          </svg>
                         <% end %>
                       <% end %>
                     </div>
@@ -192,15 +207,26 @@
                       <% if user_signed_in? %>
                         <% if current_user.already_liked?(t) %>
                           <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
-                            <i class="fa-solid fa-heart"></i><span><%= t.likes.count %></span>
+                            <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>
+                            </svg>
+                            <span class="like-count"><%= t.likes.count %></span>
                           <% end %>
                         <% else %>
                           <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
-                            <i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span>
+                            <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="like-count"><%= t.likes.count %></span>
                           <% end %>
                         <% end %>
                       <% else %>
-                        <span class="like-btn"><i class="fa-regular fa-heart"></i><span><%= t.likes.count %></span></span>
+                        <span class="like-btn">
+                          <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                          </svg>
+                          <span class="like-count"><%= t.likes.count %></span>
+                        </span>
                       <% end %>
                     </div>
                   </div>

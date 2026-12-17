@@ -136,7 +136,7 @@ a {
 
 .search-input:focus {
   outline: none;
-  border-color: #0E7490;
+  border-color: #1D5480;
 }
 
 .hidden-check {
@@ -2130,7 +2130,7 @@ a {
   }
 
   .mobile-top-btn-primary {
-    background-color: #0E7490;
+    background-color: #0e6178;
     color: #FFFFFF;
   }
 
@@ -2212,14 +2212,14 @@ a {
 
   .drawer-auth-outline {
     background: #FFFFFF;
-    color: #0E7490;
-    border: 1.5px solid #0E7490;
+    color: #1D5480;
+    border: 1.5px solid #1D5480;
   }
 
   .drawer-auth-fill {
-    background: #0E7490;
+    background: #1D5480;
     color: #FFFFFF;
-    border: 1.5px solid #0E7490;
+    border: 1.5px solid #1D5480;
   }
 
   /* 太字メインリンク */
@@ -2589,8 +2589,8 @@ a {
   }
 
   .top-page .area-pill.is-active {
-    background: #0E7490 !important;
-    border-color: #0E7490 !important;
+    background: #1D5480 !important;
+    border-color: #1D5480 !important;
     color: #FFFFFF !important;
   }
 
@@ -2644,5 +2644,1087 @@ a {
     background: #FFFFFF !important;
     border-color: #1E293B !important;
     color: #1E293B !important;
+  }
+}
+/* =========================================
+   仕上げ調整：虫眼鏡位置・選択色統一・新規登録黒・未選択エリア色
+   ========================================= */
+:root {
+  /* 2枚目の画像から読み取った近い青色（Figma等の正確な値に合わせる場合はここだけ変更） */
+  --selected-blue: #1D5480;
+
+  /* 未選択エリアボタンの色（一番おすすめの候補①：ペールブルーを設定済み） */
+  --area-bg: #EDF4FA;
+  --area-border: #B8D0E4;
+  --area-text: #1E293B;
+}
+
+/* 1. ロゴの虫眼鏡（o部分）を少し上に上げる（ヘッダー・中央ビッグロゴ共通） */
+.logo-magnifier {
+  position: relative !important;
+  top: -0.10em !important; /* さらに上げたい場合は -0.14em、少し下げたい場合は -0.06em に微調整 */
+  vertical-align: baseline !important;
+}
+
+/* 2. 未選択のエリアタグ（熱海・箱根・沖縄）の色を灰色から変更 */
+.area-pill,
+.top-page .area-pill {
+  background-color: var(--area-bg) !important;
+  border-color: var(--area-border) !important;
+  color: var(--area-text) !important;
+}
+
+.area-pill span,
+.top-page .area-pill span {
+  color: var(--area-text) !important;
+}
+
+.area-pill:hover,
+.top-page .area-pill:hover {
+  filter: brightness(0.96);
+}
+
+/* 3. エリア・欲しい条件・避けたい条件を押したときの色を2枚目の青色に統一 */
+.area-pill.is-active,
+.area-pill:has(input:checked),
+.top-page .area-pill.is-active,
+.top-page .area-pill:has(input:checked),
+.tag-pill.is-selected,
+.tag-pill:has(input:checked),
+.top-page .tag-pill.is-selected,
+.top-page .tag-pill.tag-want.is-selected,
+.top-page .tag-pill.tag-avoid.is-selected,
+.top-page .tag-pill:has(input:checked) {
+  background-color: var(--selected-blue) !important;
+  border-color: var(--selected-blue) !important;
+  color: #FFFFFF !important;
+}
+
+.area-pill.is-active span,
+.area-pill:has(input:checked) span,
+.top-page .area-pill.is-active span,
+.top-page .area-pill:has(input:checked) span,
+.tag-pill.is-selected span,
+.tag-pill:has(input:checked) span,
+.top-page .tag-pill.is-selected span,
+.top-page .tag-pill.tag-want.is-selected span,
+.top-page .tag-pill.tag-avoid.is-selected span,
+.top-page .tag-pill:has(input:checked) span {
+  color: #FFFFFF !important;
+}
+
+.area-pill.is-active:hover,
+.area-pill:has(input:checked):hover,
+.top-page .area-pill.is-active:hover,
+.top-page .area-pill:has(input:checked):hover,
+.tag-pill.is-selected:hover,
+.tag-pill:has(input:checked):hover,
+.top-page .tag-pill.is-selected:hover,
+.top-page .tag-pill:has(input:checked):hover {
+  background-color: var(--selected-blue) !important;
+  border-color: var(--selected-blue) !important;
+  color: #FFFFFF !important;
+  filter: brightness(1.06);
+}
+
+/* スマホ用メニュー等のボタン色も2枚目の青色に統一（新規登録はこの下で黒に上書き） */
+.mobile-top-btn-primary,
+.drawer-auth-fill {
+  background-color: var(--selected-blue) !important;
+  border-color: var(--selected-blue) !important;
+  color: #FFFFFF !important;
+}
+
+.drawer-auth-outline {
+  border-color: var(--selected-blue) !important;
+  color: var(--selected-blue) !important;
+}
+
+/* 4. 「新規登録」ボタンを3枚目の黒色（#000000）＋白文字に統一 */
+.nav-btn-dark,
+.header-nav .nav-btn-dark,
+.header-nav a[href*="sign_up"],
+.mobile-header-actions a[href*="sign_up"],
+.mobile-drawer-auth a[href*="sign_up"] {
+  background-color: #000000 !important;
+  border: 1px solid #000000 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.nav-btn-dark:hover,
+.header-nav .nav-btn-dark:hover,
+.header-nav a[href*="sign_up"]:hover,
+.mobile-header-actions a[href*="sign_up"]:hover,
+.mobile-drawer-auth a[href*="sign_up"]:hover {
+  background-color: #1E293B !important;
+  border-color: #1E293B !important;
+  color: #FFFFFF !important;
+}
+/* =========================================
+   未選択エリアボタンをペールブルーに変更（PC・スマホ共通）
+   ========================================= */
+.area-pill:not(.is-active):not(:has(input:checked)),
+.top-page .area-pill:not(.is-active):not(:has(input:checked)) {
+  background-color: #EDF4FA !important;
+  border-color: #B8D0E4 !important;
+  color: #1E293B !important;
+}
+
+.area-pill:not(.is-active):not(:has(input:checked)) span,
+.top-page .area-pill:not(.is-active):not(:has(input:checked)) span {
+  color: #1E293B !important;
+}
+
+.area-pill:not(.is-active):not(:has(input:checked)):hover,
+.top-page .area-pill:not(.is-active):not(:has(input:checked)):hover {
+  background-color: #E0ECF7 !important;
+  border-color: #9CC0DD !important;
+}
+/* =========================================
+   PC版中央キャッチコピーの位置を少し右に微調整
+   ========================================= */
+@media (min-width: 769px) {
+  .pc-hero-tagline {
+    position: relative;
+    left: 16px; /* もう少し右なら 20px〜24px、控えめにするなら 10px〜12px に変更 */
+  }
+}
+/* =========================================
+   キャッチコピー位置調整・新規投稿黒化・宿カード見本統一
+   ========================================= */
+
+/* 1. PC版キャッチコピーを右寄り＋ほんの少し下へ微調整 */
+@media (min-width: 769px) {
+  .pc-hero-tagline {
+    position: relative !important;
+    left: 16px !important;
+    top: 6px !important; /* もう少し下げる場合は 8px〜10px、控えめなら 4px */
+  }
+}
+
+/* 2. ログイン中の「新規投稿」ボタンを「新規登録」と同じ黒色（#000000）＋白文字に統一 */
+.nav-btn-primary,
+.header-nav .nav-btn-primary,
+.header-nav a[href*="/tweets/new"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #000000 !important;
+  border: 1px solid #000000 !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+.mobile-top-btn-primary,
+.mobile-header-actions a[href*="/tweets/new"],
+.mobile-drawer-auth a[href*="/tweets/new"] {
+  background-color: #000000 !important;
+  border: 1px solid #000000 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.nav-btn-primary:hover,
+.header-nav .nav-btn-primary:hover,
+.header-nav a[href*="/tweets/new"]:hover,
+.mobile-top-btn-primary:hover,
+.mobile-header-actions a[href*="/tweets/new"]:hover,
+.mobile-drawer-auth a[href*="/tweets/new"]:hover {
+  background-color: #1E293B !important;
+  border-color: #1E293B !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. 宿カード表示を3枚目のデザインに統一（枠線・比率・文字色・♡＋件数） */
+.top-page .section-heading {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  margin: 0 0 16px !important;
+}
+
+.top-page .yado-grid {
+  display: grid !important;
+  gap: 18px !important;
+}
+
+@media (min-width: 769px) {
+  .top-page .yado-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-page .yado-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+.top-page .yado-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+}
+
+.top-page .yado-card-image-link {
+  display: block !important;
+  text-decoration: none !important;
+}
+
+.top-page .yado-card-image {
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  margin-bottom: 10px !important;
+  background: #F1F5F9 !important;
+}
+
+.top-page .yado-card-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.top-page .yado-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 0 !important;
+}
+
+.top-page .yado-card-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  margin-bottom: 4px !important;
+}
+
+.top-page .yado-title-area {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.top-page .yado-title {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  text-decoration: none !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.top-page .yado-area-badge {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.top-page .cospa-badge {
+  background: #1D5480 !important;
+  color: #FFFFFF !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.top-page .yado-price {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  margin: 2px 0 8px !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.top-page .yado-card-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-bottom: 8px !important;
+}
+
+.top-page .mini-tag {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  line-height: 1.35 !important;
+  color: #0F172A !important;
+  white-space: nowrap !important;
+}
+
+.top-page .mini-tag-want {
+  background: #DCFCE7 !important;
+  color: #0F172A !important;
+}
+
+.top-page .mini-tag-avoid {
+  background: #FEF3C7 !important;
+  color: #0F172A !important;
+}
+
+.top-page .yado-comment {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  line-height: 1.45 !important;
+  margin: 0 0 12px !important;
+  /* 2行で切り揃えたい場合は以下の3行のコメントを外してください */
+  /* display: -webkit-box;
+     -webkit-line-clamp: 2;
+     -webkit-box-orient: vertical;
+     overflow: hidden; */
+}
+
+.top-page .yado-card-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  line-height: 1 !important;
+}
+
+.top-page .yado-date {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #64748B !important;
+}
+
+.top-page .yado-like {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.top-page .like-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  text-decoration: none !important;
+  color: #0F172A !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  transition: opacity 0.15s ease;
+}
+
+.top-page a.like-btn:hover {
+  opacity: 0.7;
+}
+
+.top-page .like-btn.is-liked {
+  color: #000000 !important;
+}
+
+.top-page .heart-icon {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+/* =========================================
+   マイページ（users/show）の宿カード表示をトップページ・見本に統一
+   ========================================= */
+/* カード本体のデザイン・文字サイズ・色をトップページと完全共通化 */
+.yado-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+}
+
+.yado-card-image-link {
+  display: block !important;
+  text-decoration: none !important;
+}
+
+.yado-card-image {
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  margin-bottom: 10px !important;
+  background: #F1F5F9 !important;
+}
+
+.yado-card-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.yado-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 0 !important;
+}
+
+.yado-card-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  margin-bottom: 4px !important;
+}
+
+.yado-title-area {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.yado-title {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  text-decoration: none !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.yado-area-badge {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.cospa-badge {
+  background: #1D5480 !important;
+  color: #FFFFFF !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.yado-price {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  margin: 2px 0 8px !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.yado-card-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-bottom: 8px !important;
+}
+
+.mini-tag {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  line-height: 1.35 !important;
+  color: #0F172A !important;
+  white-space: nowrap !important;
+}
+
+.mini-tag-want {
+  background: #DCFCE7 !important;
+  color: #0F172A !important;
+}
+
+.mini-tag-avoid {
+  background: #FEF3C7 !important;
+  color: #0F172A !important;
+}
+
+.yado-comment {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: #1E293B !important;
+  line-height: 1.45 !important;
+  margin: 0 0 12px !important;
+}
+
+.yado-card-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  line-height: 1 !important;
+}
+
+.yado-date {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #64748B !important;
+}
+
+.yado-like {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.like-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  text-decoration: none !important;
+  color: #0F172A !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  transition: opacity 0.15s ease;
+}
+
+a.like-btn:hover {
+  opacity: 0.7;
+}
+
+.like-btn.is-liked {
+  color: #000000 !important;
+}
+
+.heart-icon {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* PC版マイページ：2枚目の見本と同じ比率で2列表示（トップページの4列には影響なし） */
+@media (min-width: 769px) {
+  .main-container > :not(.top-page) .yado-grid,
+  .main-container > .yado-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    max-width: 620px !important; /* 横幅いっぱいに戻したい場合はこの1行を削除 */
+    margin: 0 auto !important;
+  }
+}
+
+/* スマホ版マイページ：1列でスッキリ表示 */
+@media (max-width: 768px) {
+  .main-container > :not(.top-page) .yado-grid,
+  .main-container > .yado-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    gap: 16px !important;
+  }
+}
+/* =========================================
+   マイページ：2列サイズ（.mypage-grid）＆ハート・ゴミ箱配置の調整
+   ========================================= */
+.mypage .yado-footer-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.mypage .yado-footer-actions form {
+  display: inline-flex !important;
+  margin: 0 !important;
+}
+
+.mypage .mypage-delete-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 2px !important;
+  margin: 0 !important;
+  color: #64748B !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  transition: color 0.15s ease;
+}
+
+.mypage .mypage-delete-btn:hover {
+  color: #DC2626 !important;
+}
+
+.mypage .trash-icon {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}
+
+/* PC版：見本画像と同じ比率でコンパクトな2列表示 */
+@media (min-width: 769px) {
+  .mypage .mypage-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    max-width: 600px !important; /* 横幅いっぱいに広げたい場合はこの1行を削除 */
+    margin: 0 auto !important;
+  }
+}
+
+/* スマホ版：1列で表示 */
+@media (max-width: 768px) {
+  .mypage .mypage-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    gap: 16px !important;
+  }
+}
+/* =========================================
+   プロフィール編集画面（/users/edit）
+   ========================================= */
+.profile-edit-page,
+.profile-edit-page * {
+  box-sizing: border-box;
+}
+
+.profile-edit-page {
+  width: 100%;
+  padding: 20px 16px 48px;
+}
+
+.pe-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.pe-heading {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 20px;
+  letter-spacing: 0.01em;
+}
+
+.pe-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  padding: 36px 40px;
+}
+
+.pe-error-box {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.pe-error-box h2 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.pe-error-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* 上段：プロフィール画像 */
+.pe-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pe-avatar-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+}
+
+.pe-avatar-circle {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #EFF3F7;
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pe-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pe-avatar-default {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pe-avatar-camera {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pe-avatar-camera:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.pe-avatar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pe-avatar-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.pe-avatar-note {
+  font-size: 13px;
+  color: #64748B;
+  margin: 0 0 6px;
+}
+
+.pe-avatar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pe-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pe-file-status {
+  font-size: 12px;
+  color: #475569;
+  margin: 2px 0 0;
+  min-height: 16px;
+}
+
+/* ボタン共通 */
+.pe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.pe-btn-primary {
+  background: #1D5480;
+  border: 1px solid #1D5480;
+  color: #FFFFFF;
+}
+
+.pe-btn-primary:hover {
+  background: #164266;
+  border-color: #164266;
+  color: #FFFFFF;
+}
+
+.pe-btn-outline {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+}
+
+.pe-btn-outline:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: #1E293B;
+}
+
+/* 区切り線 */
+.pe-divider {
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  margin: 28px 0 26px;
+}
+
+/* 下段：左右2カラム */
+.pe-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 44px;
+  align-items: stretch;
+}
+
+.pe-col-left,
+.pe-col-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pe-field {
+  margin-bottom: 18px;
+}
+
+.pe-field-last,
+.pe-field-compact {
+  margin-bottom: 0;
+}
+
+.pe-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.pe-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E293B;
+  line-height: 1.3;
+  display: inline-block;
+}
+
+.pe-sublabel {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.pe-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+.pe-badge-required {
+  background: #E0F2FE;
+  color: #0E7490;
+}
+
+.pe-badge-optional {
+  background: #E2E8F0;
+  color: #475569;
+}
+
+.pe-input,
+.pe-textarea {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1E293B;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pe-input {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.pe-textarea {
+  min-height: 118px;
+  padding: 10px 12px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.pe-input::placeholder,
+.pe-textarea::placeholder {
+  color: #94A3B8;
+}
+
+.pe-input:focus,
+.pe-textarea:focus {
+  outline: none;
+  border-color: #1D5480;
+  box-shadow: 0 0 0 3px rgba(29, 84, 128, 0.12);
+}
+
+/* 右カラム：パスワード変更枠 */
+.pe-section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.pe-password-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.pe-password-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.pe-current-password {
+  margin-bottom: 20px;
+}
+
+.pe-field-note {
+  font-size: 12px;
+  color: #64748B;
+  margin: 4px 0 8px;
+  line-height: 1.4;
+}
+
+.pe-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.pe-action-btn {
+  width: 100%;
+  height: 44px;
+  font-size: 14.5px;
+}
+
+/* スマホ幅（768px以下）のみ1列に折り返す */
+@media (max-width: 768px) {
+  .profile-edit-page {
+    padding: 14px 12px 36px;
+  }
+
+  .pe-heading {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .pe-card {
+    padding: 24px 18px;
+  }
+
+  .pe-avatar-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .pe-avatar-info {
+    align-items: center;
+  }
+
+  .pe-avatar-buttons {
+    justify-content: center;
+  }
+
+  .pe-divider {
+    margin: 22px 0;
+  }
+
+  .pe-form-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pe-password-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pe-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
