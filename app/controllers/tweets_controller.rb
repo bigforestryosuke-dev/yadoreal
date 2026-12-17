@@ -68,12 +68,25 @@ class TweetsController < ApplicationController
 
     if @tweet.update(tweet_params.except(:images))
       if remove_ids.any?
-        @tweet.images.attachments.where(id: remove_ids).each(&:purge)
+        targets = @tweet.images.attachments.where(id: remove_ids).to_a
+        targets.each do |att|
+          blob = att.blob
+          att.destroy
+          if blob.present? && !ActiveStorage::Attachment.exists?(blob_id: blob.id)
+            begin
+              blob.purge
+            rescue => e
+              Rails.logger.error("[Image Purge Error] blob_id=#{blob.id} #{e.class}: #{e.message}")
+            end
+          end
+        end
         @tweet.images.reload
       end
+
       if uploaded_images.any?
         @tweet.images.attach(uploaded_images)
       end
+
       redirect_to action: "show", id: @tweet.id
     else
       render :edit, status: :unprocessable_entity
