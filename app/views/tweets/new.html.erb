@@ -14,8 +14,18 @@
     <%= form_for @tweet, html: { class: "post-form", id: "new-post-form" } do |f| %>
       <%= hidden_field_tag "tweet[tag_ids][]", "" %>
 
+      <% if @tweet.errors.any? %>
+        <div class="post-error-box">
+          <ul>
+            <% @tweet.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
       <div class="post-columns">
-        <!-- 左カラム：宿名・エリア・宿泊費・写真 -->
+        <!-- 左カラム：宿名・エリア・宿泊費・写真（最大4枚） -->
         <div class="post-col">
           <div class="post-field">
             <%= f.label :title, "宿名", class: "post-label" %>
@@ -26,8 +36,9 @@
             <span class="post-label">エリア</span>
             <div class="post-area-group">
               <% areas.each do |area_name| %>
-                <label class="post-area-btn">
-                  <%= f.radio_button :area, area_name, class: "hidden-check post-area-radio" %>
+                <% is_area_selected = (@tweet.area == area_name) %>
+                <label class="post-area-btn <%= 'is-selected' if is_area_selected %>">
+                  <%= f.radio_button :area, area_name, checked: is_area_selected, class: "hidden-check post-area-radio" %>
                   <span><%= area_name %></span>
                 </label>
               <% end %>
@@ -43,15 +54,22 @@
           </div>
 
           <div class="post-field post-upload-field">
+            <span class="post-label">リアル写真（最大4枚・任意）</span>
+
             <label class="post-upload-box" id="upload-dropzone">
-              <%= f.file_field :image, accept: "image/*", class: "hidden-check", id: "post-image-input" %>
-              <div class="post-upload-placeholder" id="upload-placeholder">
-                <i class="fa-solid fa-camera post-upload-icon"></i>
-                <p class="post-upload-main">写真をアップロード</p>
-                <p class="post-upload-sub">ここに画像をドロップするか、ファイルを選択してください</p>
+              <%= f.file_field :images, multiple: true, include_hidden: false, accept: "image/*", class: "hidden-check", id: "post-images-input" %>
+              <div class="post-upload-placeholder">
+                <svg class="post-upload-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <p class="post-upload-main">写真をアップロード（最大4枚）</p>
+                <p class="post-upload-sub">ドロップ、またはクリックして選択（部屋全体・水回り・エアコン等）</p>
               </div>
-              <img id="post-image-preview" class="post-image-preview" alt="プレビュー" style="display: none;">
             </label>
+
+            <p class="post-upload-status" id="post-upload-status">あと4枚まで追加できます</p>
+            <div class="post-preview-grid" id="post-preview-grid"></div>
           </div>
         </div>
 
@@ -74,8 +92,9 @@
 
             <div class="post-tag-row">
               <% want_tags.each do |tag| %>
-                <label class="post-tag-pill post-tag-want">
-                  <%= check_box_tag "tweet[tag_ids][]", tag.id, @tweet.tag_ids.include?(tag.id), class: "hidden-check post-tag-check" %>
+                <% is_checked = @tweet.tag_ids.include?(tag.id) %>
+                <label class="post-tag-pill post-tag-want <%= 'is-selected' if is_checked %>">
+                  <%= check_box_tag "tweet[tag_ids][]", tag.id, is_checked, class: "hidden-check post-tag-check" %>
                   <span><%= tag.name %></span>
                 </label>
               <% end %>
@@ -83,8 +102,9 @@
 
             <div class="post-tag-row">
               <% avoid_tags.each do |tag| %>
-                <label class="post-tag-pill post-tag-avoid">
-                  <%= check_box_tag "tweet[tag_ids][]", tag.id, @tweet.tag_ids.include?(tag.id), class: "hidden-check post-tag-check" %>
+                <% is_checked = @tweet.tag_ids.include?(tag.id) %>
+                <label class="post-tag-pill post-tag-avoid <%= 'is-selected' if is_checked %>">
+                  <%= check_box_tag "tweet[tag_ids][]", tag.id, is_checked, class: "hidden-check post-tag-check" %>
                   <span><%= tag.name %></span>
                 </label>
               <% end %>
@@ -107,41 +127,128 @@
 
 <script>
   document.addEventListener("turbo:load", () => {
-    document.querySelectorAll(".post-area-radio").forEach((radio) => {
+    const form = document.getElementById("new-post-form");
+    if (!form || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+
+    form.querySelectorAll(".post-area-radio").forEach((radio) => {
       radio.addEventListener("change", () => {
-        document.querySelectorAll(".post-area-btn").forEach((btn) => btn.classList.remove("is-selected"));
+        form.querySelectorAll(".post-area-btn").forEach((btn) => btn.classList.remove("is-selected"));
         if (radio.checked) radio.closest(".post-area-btn").classList.add("is-selected");
       });
     });
 
-    document.querySelectorAll(".post-cospa-radio").forEach((radio) => {
+    form.querySelectorAll(".post-cospa-radio").forEach((radio) => {
       radio.addEventListener("change", () => {
-        document.querySelectorAll(".post-cospa-btn").forEach((btn) => btn.classList.remove("is-selected"));
+        form.querySelectorAll(".post-cospa-btn").forEach((btn) => btn.classList.remove("is-selected"));
         if (radio.checked) radio.closest(".post-cospa-btn").classList.add("is-selected");
       });
     });
 
-    document.querySelectorAll(".post-tag-check").forEach((checkbox) => {
+    form.querySelectorAll(".post-tag-check").forEach((checkbox) => {
       checkbox.addEventListener("change", () => {
         checkbox.closest(".post-tag-pill").classList.toggle("is-selected", checkbox.checked);
       });
     });
 
-    const imageInput = document.getElementById("post-image-input");
-    const previewImg = document.getElementById("post-image-preview");
-    const placeholder = document.getElementById("upload-placeholder");
-    if (imageInput && previewImg && placeholder) {
-      imageInput.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+    const MAX_IMAGES = 4;
+    const imageInput = document.getElementById("post-images-input");
+    const dropzone = document.getElementById("upload-dropzone");
+    const previewGrid = document.getElementById("post-preview-grid");
+    const statusText = document.getElementById("post-upload-status");
+    if (!imageInput || !dropzone || !previewGrid || !statusText) return;
+
+    let selectedFiles = [];
+
+    const syncInputFiles = () => {
+      const dt = new DataTransfer();
+      selectedFiles.forEach((file) => dt.items.add(file));
+      imageInput.files = dt.files;
+    };
+
+    const updateStatus = (warning = "") => {
+      const remain = Math.max(0, MAX_IMAGES - selectedFiles.length);
+      if (warning) {
+        statusText.textContent = warning;
+        statusText.classList.add("is-warning");
+      } else {
+        statusText.textContent = selectedFiles.length > 0
+          ? `選択中：${selectedFiles.length} / ${MAX_IMAGES}枚（あと${remain}枚追加できます）`
+          : `あと${MAX_IMAGES}枚まで追加できます`;
+        statusText.classList.remove("is-warning");
+      }
+    };
+
+    const renderPreviews = () => {
+      previewGrid.innerHTML = "";
+      selectedFiles.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "post-preview-item";
+
+        const img = document.createElement("img");
+        img.alt = `選択画像 ${index + 1}`;
         const reader = new FileReader();
-        reader.onload = (ev) => {
-          previewImg.src = ev.target.result;
-          previewImg.style.display = "block";
-          placeholder.style.display = "none";
-        };
+        reader.onload = (ev) => { img.src = ev.target.result; };
         reader.readAsDataURL(file);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "post-preview-remove";
+        removeBtn.textContent = "×";
+        removeBtn.title = "この画像を外す";
+        removeBtn.addEventListener("click", () => {
+          selectedFiles.splice(index, 1);
+          syncInputFiles();
+          renderPreviews();
+          updateStatus();
+        });
+
+        item.appendChild(img);
+        item.appendChild(removeBtn);
+        previewGrid.appendChild(item);
       });
-    }
+    };
+
+    const addFiles = (fileList) => {
+      const incoming = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+      let skipped = false;
+
+      incoming.forEach((file) => {
+        const isDuplicate = selectedFiles.some(
+          (f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+        );
+        if (isDuplicate) return;
+
+        if (selectedFiles.length < MAX_IMAGES) {
+          selectedFiles.push(file);
+        } else {
+          skipped = true;
+        }
+      });
+
+      syncInputFiles();
+      renderPreviews();
+      updateStatus(skipped ? `写真は最大${MAX_IMAGES}枚までです（超過分は追加されませんでした）` : "");
+    };
+
+    imageInput.addEventListener("change", () => addFiles(imageInput.files));
+
+    ["dragenter", "dragover"].forEach((evtName) => {
+      dropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("is-dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evtName) => {
+      dropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("is-dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
   });
 </script>

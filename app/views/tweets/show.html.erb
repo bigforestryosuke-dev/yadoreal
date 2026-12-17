@@ -1,19 +1,35 @@
 <%
   want_keywords = ["個別空調", "Wi-Fi", "水回り", "禁煙"]
   hotel_tags = @same_hotel_tweets.flat_map(&:tags).uniq
+  gallery_images = @tweet.images.attachments.select { |att| att.persisted? && att.blob&.persisted? }
 %>
 
 <div class="detail-page">
   <div class="detail-layout">
-    <!-- 左カラム：リアル写真・外部リンクカード ＋ タグカード -->
+    <!-- 左カラム：リアル写真ギャラリー・外部リンクカード ＋ タグカード -->
     <div class="detail-left">
-      <!-- 左上カード：宿泊者のリアル写真 ＋ いいね ＋ 公式・マップ外部リンク（B-1） -->
       <section class="detail-card detail-compare-card">
         <h2 class="detail-compare-title">宿泊者のリアル写真</h2>
 
         <div class="detail-photo-frame">
-          <% if @tweet.image.attached? %>
-            <%= image_tag @tweet.image, alt: "#{@tweet.title.presence || '宿'}のリアル写真", class: "detail-photo-img" %>
+          <% if gallery_images.any? %>
+            <%= image_tag gallery_images.first, alt: "#{@tweet.title.presence || '宿'}のリアル写真 1", class: "detail-photo-img", id: "detailMainPhoto" %>
+
+            <% if gallery_images.size > 1 %>
+              <span class="detail-photo-counter" id="detailPhotoCounter">1 / <%= gallery_images.size %></span>
+
+              <button type="button" class="detail-photo-nav is-prev" id="detailPhotoPrev" aria-label="前の写真">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+
+              <button type="button" class="detail-photo-nav is-next" id="detailPhotoNext" aria-label="次の写真">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            <% end %>
           <% else %>
             <div class="detail-no-photo">
               <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -26,6 +42,22 @@
           <% end %>
           <span class="detail-photo-badge">宿泊者のリアル写真</span>
         </div>
+
+        <% if gallery_images.size > 1 %>
+          <div class="detail-photo-thumbs">
+            <% gallery_images.each_with_index do |img, idx| %>
+              <button
+                type="button"
+                class="detail-thumb-btn <%= 'is-active' if idx == 0 %>"
+                data-full-src="<%= url_for(img) %>"
+                data-alt="<%= "#{@tweet.title.presence || '宿'}のリアル写真 #{idx + 1}" %>"
+                aria-label="写真<%= idx + 1 %>を表示"
+              >
+                <%= image_tag img, alt: "サムネイル #{idx + 1}" %>
+              </button>
+            <% end %>
+          </div>
+        <% end %>
 
         <!-- いいねボタン（インラインSVG） -->
         <div class="detail-like-wrap">
@@ -140,3 +172,34 @@
     </section>
   </div>
 </div>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    const mainImg = document.getElementById("detailMainPhoto");
+    const counter = document.getElementById("detailPhotoCounter");
+    const thumbBtns = Array.from(document.querySelectorAll(".detail-thumb-btn"));
+    const prevBtn = document.getElementById("detailPhotoPrev");
+    const nextBtn = document.getElementById("detailPhotoNext");
+    if (!mainImg || thumbBtns.length <= 1 || mainImg.dataset.galleryBound === "true") return;
+    mainImg.dataset.galleryBound = "true";
+
+    let currentIndex = 0;
+
+    const showImage = (index) => {
+      const total = thumbBtns.length;
+      currentIndex = (index + total) % total;
+      const targetBtn = thumbBtns[currentIndex];
+      mainImg.src = targetBtn.dataset.fullSrc;
+      mainImg.alt = targetBtn.dataset.alt || mainImg.alt;
+      thumbBtns.forEach((btn, i) => btn.classList.toggle("is-active", i === currentIndex));
+      if (counter) counter.textContent = `${currentIndex + 1} / ${total}`;
+    };
+
+    thumbBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => showImage(idx));
+    });
+
+    if (prevBtn) prevBtn.addEventListener("click", () => showImage(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => showImage(currentIndex + 1));
+  });
+</script>

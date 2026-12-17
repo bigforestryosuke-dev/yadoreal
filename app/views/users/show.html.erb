@@ -66,8 +66,17 @@
               <article class="yado-card mypage-yado-card">
                 <%= link_to tweet_path(t.id), class: "yado-card-image-link" do %>
                   <div class="yado-card-image">
-                    <% if t.image.attached? %>
-                      <%= image_tag t.image, alt: t.title %>
+                    <% if t.images.attached? %>
+                      <%= image_tag t.images.first, alt: t.title %>
+                      <% if t.images.size > 1 %>
+                        <span class="yado-photo-count-badge">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                          </svg>
+                          <span><%= t.images.size %></span>
+                        </span>
+                      <% end %>
                     <% else %>
                       <div class="no-image-box">No Photo</div>
                     <% end %>
@@ -172,8 +181,17 @@
               <article class="yado-card mypage-yado-card">
                 <%= link_to tweet_path(t.id), class: "yado-card-image-link" do %>
                   <div class="yado-card-image">
-                    <% if t.image.attached? %>
-                      <%= image_tag t.image, alt: t.title %>
+                    <% if t.images.attached? %>
+                      <%= image_tag t.images.first, alt: t.title %>
+                      <% if t.images.size > 1 %>
+                        <span class="yado-photo-count-badge">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                          </svg>
+                          <span><%= t.images.size %></span>
+                        </span>
+                      <% end %>
                     <% else %>
                       <div class="no-image-box">No Photo</div>
                     <% end %>
@@ -258,6 +276,9 @@
     if (!tabs.length) return;
 
     tabs.forEach((tab) => {
+      if (tab.dataset.bound === "true") return;
+      tab.dataset.bound = "true";
+
       tab.addEventListener("click", () => {
         tabs.forEach((t) => t.classList.remove("is-active"));
         panels.forEach((p) => p.classList.remove("is-active"));

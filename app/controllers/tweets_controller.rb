@@ -2,7 +2,7 @@ class TweetsController < ApplicationController
   before_action :authenticate_user!, only: [:new, :create, :edit, :update, :destroy]
 
   def index
-    @tweets = Tweet.all.order(created_at: :desc)
+    @tweets = Tweet.includes(:tags, :likes).with_attached_images.order(created_at: :desc)
 
     # 1. 宿名・キーワード検索
     if params[:search].present?
@@ -28,17 +28,20 @@ class TweetsController < ApplicationController
   end
 
   def create
-    tweet = Tweet.new(tweet_params)
-    tweet.user_id = current_user.id
-    if tweet.save
+    attrs = tweet_params
+    attrs[:images] = Array(attrs[:images]).reject(&:blank?) if attrs.key?(:images)
+
+    @tweet = Tweet.new(attrs)
+    @tweet.user_id = current_user.id
+    if @tweet.save
       redirect_to action: "index"
     else
-      redirect_to action: "new"
+      render :new, status: :unprocessable_entity
     end
   end
 
   def show
-    @tweet = Tweet.find(params[:id])
+    @tweet = Tweet.with_attached_images.find(params[:id])
     if @tweet.title.present?
       @same_hotel_tweets = Tweet.includes(:user, :tags).where(title: @tweet.title).order(created_at: :desc)
     else
@@ -48,15 +51,32 @@ class TweetsController < ApplicationController
   end
 
   def edit
-    @tweet = Tweet.find(params[:id])
+    @tweet = Tweet.with_attached_images.find(params[:id])
   end
 
   def update
-    tweet = Tweet.find(params[:id])
-    if tweet.update(tweet_params)
-      redirect_to action: "show", id: tweet.id
+    @tweet = Tweet.find(params[:id])
+    remove_ids = Array(params[:remove_image_ids]).map(&:to_i).reject(&:zero?)
+    uploaded_images = Array(params.dig(:tweet, :images)).reject(&:blank?)
+
+    remaining_count = @tweet.images.attachments.count { |att| !remove_ids.include?(att.id) }
+    if remaining_count + uploaded_images.size > 4
+      @tweet.errors.add(:images, "は合計4枚までです（現在#{remaining_count}枚残るため、あと#{[4 - remaining_count, 0].max}枚まで追加できます）")
+      render :edit, status: :unprocessable_entity
+      return
+    end
+
+    if @tweet.update(tweet_params.except(:images))
+      if remove_ids.any?
+        @tweet.images.attachments.where(id: remove_ids).each(&:purge)
+        @tweet.images.reload
+      end
+      if uploaded_images.any?
+        @tweet.images.attach(uploaded_images)
+      end
+      redirect_to action: "show", id: @tweet.id
     else
-      redirect_to action: "edit", id: tweet.id
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -69,6 +89,6 @@ class TweetsController < ApplicationController
   private
 
   def tweet_params
-    params.require(:tweet).permit(:title, :area, :price, :body, :image, tag_ids: [])
+    params.require(:tweet).permit(:title, :area, :price, :body, images: [], tag_ids: [])
   end
 end
