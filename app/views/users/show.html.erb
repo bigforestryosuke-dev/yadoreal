@@ -132,9 +132,16 @@
                         <% end %>
                       </div>
 
-                      <!-- 削除ボタン（本人のマイページのみ表示） -->
+                      <!-- 編集・削除ボタン（本人のマイページのみ表示） -->
                       <% if user_signed_in? && current_user.id == @user.id %>
-                        <%= button_to tweet_path(t.id), method: :delete, form: { data: { turbo_confirm: "この投稿を削除しますか？" } }, class: "mypage-delete-btn", title: "削除する" do %>
+                        <%= link_to edit_tweet_path(t.id), class: "mypage-edit-btn", title: "編集する", aria: { label: "編集する" } do %>
+                          <svg class="edit-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                          </svg>
+                        <% end %>
+
+                        <%= button_to tweet_path(t.id), method: :delete, form: { data: { turbo_confirm: "この投稿を削除しますか？" } }, class: "mypage-delete-btn", title: "削除する", aria: { label: "削除する" } do %>
                           <svg class="trash-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 6h18"/>
                             <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>

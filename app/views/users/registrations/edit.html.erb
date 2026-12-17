@@ -13,8 +13,9 @@
         <!-- 上段：プロフィール画像設定 -->
         <div class="pe-avatar-section">
           <div class="pe-avatar-wrap">
-            <div class="pe-avatar-circle" id="peAvatarCircle" data-has-original="<%= resource.image.attached? %>">
-              <% if resource.image.attached? %>
+            <% has_saved_image = resource.image.attached? && resource.image.attachment&.persisted? && resource.image.blob&.persisted? %>
+            <div class="pe-avatar-circle" id="peAvatarCircle" data-has-original="<%= has_saved_image %>">
+              <% if has_saved_image %>
                 <%= image_tag resource.image, alt: "プロフィール画像", class: "pe-avatar-img", id: "peAvatarPreviewImg", data: { original_src: url_for(resource.image) } %>
                 <svg class="pe-avatar-default" id="peAvatarDefaultSvg" viewBox="0 0 96 96" fill="none" style="display: none;" aria-hidden="true">
                   <circle cx="48" cy="35" r="15" fill="#94A3B8"/>
