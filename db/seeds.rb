@@ -15,7 +15,7 @@
   'ベッド硬め',
   'ユニットバス',
   'アメニティ持参推奨',
-  'Wi-Fi・電波サクサク'
+  'Wi-Fi強め'
 ].each do |name|
   Tag.find_or_create_by!(name: name)
 end
