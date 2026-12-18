@@ -91,7 +91,14 @@
                         <span class="yado-area-badge"><%= t.area %></span>
                       <% end %>
                     </div>
-                    <span class="cospa-badge">神コスパ</span>
+                    <% if t.cospa.present? %>
+                      <% cospa_class = case t.cospa
+                        when "値段相応" then "cospa-so-so"
+                        when "ちょっと割高" then "cospa-high"
+                        else "cospa-good"
+                      end %>
+                      <span class="cospa-badge <%= cospa_class %>"><%= t.cospa %></span>
+                    <% end %>
                   </div>
 
                   <p class="yado-price">
@@ -206,7 +213,14 @@
                         <span class="yado-area-badge"><%= t.area %></span>
                       <% end %>
                     </div>
-                    <span class="cospa-badge">神コスパ</span>
+                    <% if t.cospa.present? %>
+                      <% cospa_class = case t.cospa
+                        when "値段相応" then "cospa-so-so"
+                        when "ちょっと割高" then "cospa-high"
+                        else "cospa-good"
+                      end %>
+                      <span class="cospa-badge <%= cospa_class %>"><%= t.cospa %></span>
+                    <% end %>
                   </div>
 
                   <p class="yado-price">
@@ -233,60 +247,4 @@
                         <% if current_user.already_liked?(t) %>
                           <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete }, class: "like-btn is-liked" do %>
                             <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>
-                            </svg>
-                            <span class="like-count"><%= t.likes.count %></span>
-                          <% end %>
-                        <% else %>
-                          <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }, class: "like-btn" do %>
-                            <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="like-count"><%= t.likes.count %></span>
-                          <% end %>
-                        <% end %>
-                      <% else %>
-                        <span class="like-btn">
-                          <svg class="heart-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                          </svg>
-                          <span class="like-count"><%= t.likes.count %></span>
-                        </span>
-                      <% end %>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            <% end %>
-          </div>
-        <% else %>
-          <div class="mypage-empty">
-            <p>まだいいねした宿がありません。</p>
-          </div>
-        <% end %>
-      </div>
-    </section>
-  </div>
-</div>
-
-<script>
-  document.addEventListener("turbo:load", () => {
-    const tabs = document.querySelectorAll(".mypage-tab");
-    const panels = document.querySelectorAll(".mypage-tab-panel");
-    if (!tabs.length) return;
-
-    tabs.forEach((tab) => {
-      if (tab.dataset.bound === "true") return;
-      tab.dataset.bound = "true";
-
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("is-active"));
-        panels.forEach((p) => p.classList.remove("is-active"));
-
-        tab.classList.add("is-active");
-        const target = document.getElementById("panel-" + tab.dataset.tab);
-        if (target) target.classList.add("is-active");
-      });
-    });
-  });
-</script>
+                              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28

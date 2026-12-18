@@ -150,7 +150,14 @@
                   <span class="yado-area-badge"><%= t.area %></span>
                 <% end %>
               </div>
-              <span class="cospa-badge">神コスパ</span>
+              <% if t.cospa.present? %>
+                <% cospa_class = case t.cospa
+                  when "値段相応" then "cospa-so-so"
+                  when "ちょっと割高" then "cospa-high"
+                  else "cospa-good"
+                end %>
+                <span class="cospa-badge <%= cospa_class %>"><%= t.cospa %></span>
+              <% end %>
             </div>
 
             <!-- 宿泊価格 -->

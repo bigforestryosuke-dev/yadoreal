@@ -97,8 +97,9 @@
             <span class="post-label">コスパ満足度</span>
             <div class="post-cospa-group">
               <% cospa_options.each do |option| %>
-                <label class="post-cospa-btn">
-                  <%= radio_button_tag :cospa, option, false, class: "hidden-check post-cospa-radio" %>
+                <% is_cospa_selected = (@tweet.cospa == option) %>
+                <label class="post-cospa-btn <%= 'is-selected' if is_cospa_selected %>">
+                  <%= f.radio_button :cospa, option, checked: is_cospa_selected, class: "hidden-check post-cospa-radio" %>
                   <span><%= option %></span>
                 </label>
               <% end %>

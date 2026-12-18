@@ -150,7 +150,14 @@
               価格未登録
             <% end %>
           </p>
-          <span class="detail-cospa-badge">神コスパ</span>
+          <% if @tweet.cospa.present? %>
+            <% cospa_class = case @tweet.cospa
+              when "値段相応" then "cospa-so-so"
+              when "ちょっと割高" then "cospa-high"
+              else "cospa-good"
+            end %>
+            <span class="detail-cospa-badge <%= cospa_class %>"><%= @tweet.cospa %></span>
+          <% end %>
         </div>
         <p class="detail-price-note">*1人当たりの宿泊料金</p>
 

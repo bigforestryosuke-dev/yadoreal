@@ -4832,3 +4832,19 @@ body:has(.top-page) .header-nav li:has(a[href*="about"]),
 body:has(.top-page) .header-nav li:has(a[href*="/tweets/new"]) {
   display: none !important;
 }
+/* =========================================
+   コスパバッジの色分け（神コスパ / 値段相応 / ちょっと割高）
+   ========================================= */
+.cospa-badge.cospa-so-so,
+.top-page .cospa-badge.cospa-so-so,
+.detail-page .detail-cospa-badge.cospa-so-so {
+  background-color: #64748B !important;
+  color: #FFFFFF !important;
+}
+
+.cospa-badge.cospa-high,
+.top-page .cospa-badge.cospa-high,
+.detail-page .detail-cospa-badge.cospa-high {
+  background-color: #C2410C !important;
+  color: #FFFFFF !important;
+}

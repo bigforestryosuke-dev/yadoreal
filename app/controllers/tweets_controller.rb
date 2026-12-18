@@ -102,6 +102,6 @@ class TweetsController < ApplicationController
   private
 
   def tweet_params
-    params.require(:tweet).permit(:title, :area, :price, :body, images: [], tag_ids: [])
+    params.require(:tweet).permit(:title, :area, :price, :cospa, :body, images: [], tag_ids: [])
   end
 end
