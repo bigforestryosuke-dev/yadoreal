@@ -1,5 +1,5 @@
 <%
-  want_keywords = ["個別空調", "Wi-Fi", "水回り", "禁煙"]
+  want_keywords = ["個別空調", "Wi-Fi", "禁煙", "水回り", "大浴場", "温泉"]
   hotel_tags = @same_hotel_tweets.flat_map(&:tags).uniq
   gallery_images = @tweet.images.attachments.select { |att| att.persisted? && att.blob&.persisted? }
 %>

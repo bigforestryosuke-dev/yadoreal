@@ -15,7 +15,8 @@
   'ベッド硬め',
   'ユニットバス',
   'アメニティ持参推奨',
-  'Wi-Fi強め'
+  'Wi-Fi強め',
+  '大浴場 / 温泉'
 ].each do |name|
   Tag.find_or_create_by!(name: name)
 end

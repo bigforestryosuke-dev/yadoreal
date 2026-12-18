@@ -1,68 +1,116 @@
 <%
-  areas = ["熱海", "箱根", "沖縄"]
-  want_tags = ["個別空調", "Wi-Fi強め", "禁煙", "水回り綺麗"]
-  want_color_tags = ["個別空調", "Wi-Fi強め", "Wi-Fi・電波サクサク", "禁煙", "水回り綺麗", "水回り清潔"]
-  avoid_tags = ["ベッド硬め", "壁薄め / 音漏れ注意", "アメニティ持参推奨", "ユニットバス"]
+  areas = [
+    { name: "熱海", emoji: "♨️", image: "area_atami.jpg", slug: "atami" },
+    { name: "箱根", emoji: "⛰️", image: "area_hakone.jpg", slug: "hakone" },
+    { name: "沖縄", emoji: "🏝️", image: "area_okinawa.jpg", slug: "okinawa" }
+  ]
+  want_tags = ["個別空調", "Wi-Fi強め", "禁煙", "水回り綺麗", "大浴場 / 温泉"]
+  want_color_tags = ["個別空調", "Wi-Fi強め", "禁煙", "水回り綺麗", "水回り清潔", "大浴場 / 温泉"]
+  avoid_tags = ["ベッド硬め", "壁薄め / 音漏れ注意", "ユニットバス", "アメニティ持参推奨"]
   selected_area = params[:area].to_s
   selected_tags = Array(params[:tag_names])
 %>
 
 <div class="top-page">
-  <!-- PC版トップ専用：中央キャッチコピー＆ビッグロゴ -->
-  <div class="pc-hero-brand">
-    <p class="pc-hero-tagline">公式写真じゃわからない、宿の『リアル』がわかる。</p>
-    <div class="pc-hero-logo">Yad<span class="logo-magnifier" aria-hidden="true"></span>Real</div>
-  </div>
+  <%= form_with url: tweets_path, method: :get, local: true, id: "filter-form" do %>
+    <!-- 上段：2カラムヒーロー（左：キャッチ＆検索＋エリア / 右：3つのチェックカード） -->
+    <section class="top-hero-grid">
+      <div class="top-hero-left">
+        <h1 class="top-hero-tagline">
+          公式写真じゃわからない、<br>
+          宿の<span class="top-hero-accent">『リアル』</span>がわかる。
+        </h1>
 
-  <!-- 検索・絞り込みパネル -->
-  <section class="filter-panel">
-    <%= form_with url: tweets_path, method: :get, local: true, id: "filter-form" do %>
-      <!-- 1行目：キーワード検索 ＋ 3エリアボタン -->
-      <div class="filter-row-top">
-        <div class="search-input-wrap">
-          <%= text_field_tag :search, params[:search], placeholder: "宿名・キーワードで検索", class: "search-input" %>
-        </div>
+        <div class="top-search-area-card">
+          <div class="filter-row-top">
+            <div class="search-input-wrap">
+              <svg class="top-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+              </svg>
+              <%= text_field_tag :search, params[:search], placeholder: "宿名・キーワードで検索", class: "search-input top-search-input" %>
+            </div>
 
-        <div class="area-buttons">
-          <% areas.each do |area_name| %>
-            <% is_selected = (selected_area == area_name) %>
-            <label class="area-pill <%= 'is-active' if is_selected %>">
-              <%= check_box_tag :area, area_name, is_selected, class: "hidden-check area-check" %>
-              <span><%= area_name %></span>
-            </label>
-          <% end %>
+            <div class="area-buttons">
+              <% areas.each do |area| %>
+                <% is_selected = (selected_area == area[:name]) %>
+                <label class="area-pill area-pill-photo area-pill-<%= area[:slug] %> <%= 'is-active' if is_selected %>">
+                  <%= check_box_tag :area, area[:name], is_selected, id: "area_#{area[:slug]}", class: "hidden-check area-check" %>
+                  <%= image_tag area[:image], alt: "", class: "area-pill-bg", aria: { hidden: true } %>
+                  <span class="area-pill-scrim" aria-hidden="true"></span>
+                  <strong class="area-pill-text">
+                    <%= area[:name] %><em class="area-pill-emoji" aria-hidden="true"><%= area[:emoji] %></em>
+                  </strong>
+                </label>
+              <% end %>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 2行目：欲しい条件（快適系4タグ） -->
-      <div class="filter-row-tags">
-        <span class="tag-group-label label-want">欲しい条件</span>
+      <!-- 右側：失敗しない宿選び 3つのチェック -->
+      <aside class="top-guide-card">
+        <div class="top-guide-body">
+          <div class="top-guide-text">
+            <h2 class="top-guide-title">
+              <em class="top-guide-emoji" aria-hidden="true">💡</em>失敗しない宿選び 3つのチェック
+            </h2>
+            <ol class="top-guide-list">
+              <li>1. リアル写真で設備を直接確認 <em class="top-guide-emoji" aria-hidden="true">📸</em></li>
+              <li>2. 欲しい・避けたいタグで実態絞り込み <em class="top-guide-emoji" aria-hidden="true">🏷️</em></li>
+              <li>3. 本音レビューでコスパ判断 <em class="top-guide-emoji" aria-hidden="true">🤔</em></li>
+            </ol>
+          </div>
+
+          <div class="top-guide-visual">
+            <div class="top-guide-photos">
+              <%= image_tag "hero_real_1.jpg", alt: "宿泊者のリアル写真イメージ", class: "top-guide-photo top-guide-photo-1" %>
+              <%= image_tag "hero_real_2.jpg", alt: "客室のリアル写真イメージ", class: "top-guide-photo top-guide-photo-2" %>
+            </div>
+            <span class="top-guide-badge">ユーザー主体のリアルな実態！</span>
+          </div>
+        </div>
+
+        <div class="top-guide-footer">
+          <%= link_to "/about", class: "top-guide-btn top-guide-btn-outline" do %>
+            <span>サイト説明を見る</span>
+          <% end %>
+          <%= link_to "/tweets/new", class: "top-guide-btn top-guide-btn-primary" do %>
+            <span>リアルを投稿する</span>
+          <% end %>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 中段：2カラム条件タグカード -->
+    <section class="top-tags-grid">
+      <div class="top-tag-card">
+        <h2 class="top-tag-card-title">欲しい条件（快適系）</h2>
         <div class="tag-pills">
           <% want_tags.each do |tag_name| %>
             <% is_checked = selected_tags.include?(tag_name) %>
             <label class="tag-pill tag-want <%= 'is-selected' if is_checked %>">
-              <%= check_box_tag "tag_names[]", tag_name, is_checked, class: "hidden-check tag-check" %>
+              <%= check_box_tag "tag_names[]", tag_name, is_checked, id: nil, class: "hidden-check tag-check" %>
               <span><%= tag_name %></span>
             </label>
           <% end %>
         </div>
       </div>
 
-      <!-- 3行目：避けたい条件（注意系4タグ） -->
-      <div class="filter-row-tags">
-        <span class="tag-group-label label-avoid">避けたい条件</span>
+      <div class="top-tag-card">
+        <h2 class="top-tag-card-title">避けたい条件（注意系）</h2>
         <div class="tag-pills">
           <% avoid_tags.each do |tag_name| %>
             <% is_checked = selected_tags.include?(tag_name) %>
             <label class="tag-pill tag-avoid <%= 'is-selected' if is_checked %>">
-              <%= check_box_tag "tag_names[]", tag_name, is_checked, class: "hidden-check tag-check" %>
+              <%= check_box_tag "tag_names[]", tag_name, is_checked, id: nil, class: "hidden-check tag-check" %>
               <span><%= tag_name %></span>
             </label>
           <% end %>
         </div>
       </div>
-    <% end %>
-  </section>
+    </section>
+  <% end %>
 
   <!-- 一覧見出し -->
   <h2 class="section-heading">

@@ -1,7 +1,7 @@
 <%
   areas = ["熱海", "箱根", "沖縄"]
   cospa_options = ["神コスパ", "値段相応", "ちょっと割高"]
-  want_keywords = ["個別空調", "Wi-Fi", "水回り", "禁煙"]
+  want_keywords = ["個別空調", "Wi-Fi", "禁煙", "水回り", "大浴場", "温泉"]
   all_tags = Tag.all.to_a
   want_tags = all_tags.select { |t| want_keywords.any? { |k| t.name.include?(k) } }
   avoid_tags = all_tags - want_tags
